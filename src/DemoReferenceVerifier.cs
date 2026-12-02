@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Beutl.Graphics;
 using Beutl.Graphics.Rendering;
 using Beutl.Media;
+using Beutl.Media.Decoding;
 using Beutl.Models;
 using Beutl.ProjectSystem;
 using Beutl.Serialization;
@@ -15,15 +16,19 @@ internal static class DemoReferenceVerifier
     public static async Task VerifyAsync(Scene edited, IEnumerable<JsonObject> templates, string output)
     {
         FontManager fonts = TestShell.FontManager;
-        var reference = new Scene(1920, 1080, "Original MCP composition") { Duration = { Value = MediaTime.FromSeconds(9) } };
+        DecoderRegistry decoders = TestShell.Decoders;
+        var reference = new Scene(1920, 1080, "Original MCP composition")
+        {
+            Duration = { Value = MediaTime.FromSeconds(9) },
+            FrameRate = { Value = new Rational(30) }
+        };
         foreach (JsonObject template in templates)
             reference.Children.Add((Element)CoreSerializer.DeserializeFromJsonObject(template, typeof(Element)));
         var project = new Project();
-        project.FrameRate.Value = new Rational(30);
         project.Items.Add(reference);
         // Animation owners resolve local clocks when attached to an application hierarchy,
         // exactly as the production MCP renderer attaches its isolated scene snapshots.
-        _ = new BeutlApplication { Project = { Value = project } };
+        _ = new BeutlApplication { Projects = { project } };
         // Keep the original animation times and easings as the oracle, including subframe keys.
         await using var video = new DemoVideoEncoder(Path.Combine(output, "hero-final.mp4"), 1920, 1080, 30, "bgra");
         using var expectedHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -31,7 +36,7 @@ internal static class DemoReferenceVerifier
         // Render the reference in a pass of its own, then the result. In Beutl 2.0.0-preview.13, two renderers drawing the
         // same frame in turn can differ in one or two antialiased pixels, even for two copies of one composition.
         var frames = new byte[270][];
-        SceneRenderer expected = await RenderThread.Dispatcher.InvokeAsync(() => ExportRendererFactory.Create(reference, fonts));
+        SceneRenderer expected = await RenderThread.Dispatcher.InvokeAsync(() => ExportRendererFactory.Create(reference, fonts, decoders));
         try
         {
             for (int frame = 0; frame < 270; frame++)
@@ -53,7 +58,7 @@ internal static class DemoReferenceVerifier
         {
             await RenderThread.Dispatcher.InvokeAsync(() => expected.Dispose());
         }
-        SceneRenderer actual = await RenderThread.Dispatcher.InvokeAsync(() => ExportRendererFactory.Create(edited, fonts));
+        SceneRenderer actual = await RenderThread.Dispatcher.InvokeAsync(() => ExportRendererFactory.Create(edited, fonts, decoders));
         int? mismatch = null;
         try
         {
@@ -86,7 +91,7 @@ internal static class DemoReferenceVerifier
             // own name, so a sample the first pass saved for this frame stays the image that was compared.
             await RenderThread.Dispatcher.InvokeAsync(() =>
             {
-                using SceneRenderer again = ExportRendererFactory.Create(reference, fonts);
+                using SceneRenderer again = ExportRendererFactory.Create(reference, fonts, decoders);
                 again.Render(again.Compositor.EvaluateGraphics(MediaTime.FromFrames(failed, new Rational(30))));
                 using Bitmap raw = again.Snapshot();
                 using Bitmap a = raw.Convert(BitmapColorType.Bgra8888, colorSpace: BitmapColorSpace.Srgb);

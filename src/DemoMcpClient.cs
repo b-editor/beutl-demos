@@ -31,15 +31,20 @@ internal sealed class DemoMcpClient(IHost host, McpClient client, Stream[] strea
         HostApplicationBuilder builder = Host.CreateApplicationBuilder();
         builder.Logging.ClearProviders();
         builder.Services
-            .AddSingleton(new Beutl.AgentToolkit.Schema.SchemaGenerator(TestShell.Library))
+            .AddSingleton(TestShell.Library)
+            .AddSingleton(TestShell.Templates)
+            .AddSingleton<Beutl.AgentToolkit.Schema.SchemaGenerator>()
             .AddSingleton(TestShell.FontManager)
+            .AddSingleton(TestShell.Decoders)
+            .AddSingleton(TestShell.Configuration)
             .AddSingleton(TestShell.Project)
             .AddSingleton(TestShell.Editor)
             .AddSingleton<EditorProjectSessionGateway>()
             .AddSingleton<IProjectSessionGateway>(services => services.GetRequiredService<EditorProjectSessionGateway>())
             .AddSingleton<CompositionPlanStore>()
             .AddScoped<AgentSessionManager>()
-            .AddSingleton<IOutputOperationLeaseProvider>(TestShell.Editor)
+            .AddScoped<IOutputOperationLeaseProvider>(services =>
+                new AgentOutputOperationLeaseProvider(TestShell.Editor, services.GetRequiredService<AgentSessionManager>()))
             .AddAgentToolkitRendering();
         builder.Services.AddMcpServer()
             .WithStreamServerTransport(streams[1], streams[2])
