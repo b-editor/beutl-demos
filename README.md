@@ -1,9 +1,10 @@
 # Beutl demos
 
-Reproducible landing-page recordings of the real Beutl editor. The hero scenario
-creates **Create. Animate. Make it yours.** through Beutl's production MCP tools,
-then refines it with native Headless mouse and keyboard events. It does not
-capture or change an installed desktop Beutl session.
+Reproducible recordings of the real Beutl editor. The hero scenario for the landing
+page creates **Create. Animate. Make it yours.** through Beutl's production MCP tools,
+then refines it with native Headless mouse and keyboard events. The
+[agent scenario](#record-the-agent-demo) has Claude Code build a launch teaser from
+Beutl's agent tab. Neither captures or changes an installed desktop Beutl session.
 
 ## Requirements
 
@@ -90,6 +91,50 @@ point at another FFmpeg executable. Camera passes write uniquely named outputs;
 existing captures are preserved, and the recording's title bar is reused at its
 original window width and DPI.
 
+## Record the agent demo
+
+```bash
+python3 scripts/demo.py agent --stills
+python3 scripts/demo.py agent
+```
+
+One request in the agent tab builds a ten-second launch teaser in the open editor. Asked
+for options, the agent shows four looks as a card, then puts the controls of the chosen
+one into another. A person drags its curve, opens the same keyframes in the graph editor
+and undoes both their own edit and the agent's. The finished teaser and an end card
+follow, with the beat the teaser is cut to. The video takes a little over a minute and a half.
+
+The pace is for someone who sees it once: the camera arrives before the next thing
+happens, the pointer rests before it presses, and each result stays long enough to take
+in. The holds are in `src/AgentDemoWorkflow.cs`; `TravelScale` and `PressDelay` in
+`src/AgentDemoCaptureTests.cs` set the pointer's.
+
+Only the model is a replay, and the video says so. `assets/agent-session.json` holds the
+requests, edits and looks, and a local stand-in for the model API hands them to Claude
+Code one step at a time. The rest is what the app itself runs: the agent tab, its worker
+process, the installed Claude Code, Beutl's MCP server and the live editor.
+
+It needs the above, and:
+
+- Claude Code 2.1.332 or later as `claude` on `PATH`. It starts with an empty environment
+  and a throwaway home directory, so it uses no login or API key and the recording shows
+  neither an account nor a user name.
+- pnpm, or Node.js with `npx`, to build the agent tab's bridge to Claude Code.
+
+The project is made as the Create New Project dialog makes it, with the built-in **Agent**
+dock layout. `ArrangeWorkspace` in `src/AgentDemoCaptureTests.cs` then changes what a
+person would drag: the widths and heights of the agent tab, the preview and the timeline,
+which is just as high as the teaser's fourteen rows. `NarrowPropertyList` does the same for
+the list beside the graph, so that the graph's toolbar stays on one line.
+The project list shows the project's path, so the recording makes it in
+`/Users/Shared/Beutl`. It deletes that folder before and after, and stops if one is there
+that it did not make.
+
+`--stills` replays the whole workflow but only saves its checkpoints, before the camera,
+badge and captions are drawn. A full run ends with `captures/agent-.../agent-demo.mp4`,
+1920×1080 at 30 fps. The UI's animations run on the recording's clock, so they play at
+the app's own speed however long a frame takes to capture.
+
 ## Update beutl-web
 
 ```bash
@@ -116,16 +161,24 @@ push or deploy the website; review those three assets together.
 | `src/DemoEditor.cs` | Resolve real controls and their current bounds; simulate input |
 | `assets/hero-editorial.json` | Original MCP composition and render-verification reference |
 | `config/camera.json` | Render DPI, camera timing, zoom and presentation assets |
+| `src/AgentDemoWorkflow.cs` | The agent scenario's shots, replayed tool calls and captions |
+| `src/AgentDemoCaptureTests.cs` | Its project, dock layout, finale and cleanup |
+| `assets/agent-session.json` | Its requests, the edits the agent makes and the looks it offers |
+| `src/DemoAgentTab.cs` | Set up the agent tab and Claude Code; operate the tab and its cards |
+| `src/DemoAgentEndpoint.cs` | Stand in for the model API |
+| `src/DemoAgentOverlay.cs` | Badge, captions and key caps drawn over the agent video |
 | `src/DemoFrameComposer.cs` | Shared still/video presentation |
 | `src/DemoCursorState.cs`, `src/DemoCursorOverlay.cs` | Actual UI cursor selection and Retina cursor composition |
 | `scripts/export-macos-cursors.swift` | Export the host's native cursor images and hotspots into the ignored cache |
 | `beutl.lock.json` | Exact tested Beutl source revision |
-| `patches/` | Capture initialization and graph-framing fixes for that revision |
+| `patches/` | Capture initialization, the agent tab's processes and graph-framing fixes for that revision |
 
 `prepare` creates a generated checkout under `.cache/`, applies the reviewed
 patches, and copies this repository's scenario into Beutl's existing Headless test
 project. It never patches your source clone. The capture initialization patch
-sets culture before the UI/library load and embeds the scene and font. The graph
+sets culture before the UI/library load and embeds the scene and font. The agent
+runtime patch builds the MCP server and puts the agent tab's worker beside the tests; it
+also lets the agent recording redraw only the parts of the window that move. The graph
 patch fixes fitting a larger vertical range and permits fitting subsecond curves;
 it also carries their regression tests. The inactive-view patches prevent hidden
 or detached timeline and graph views from overwriting the active graph's fitted
@@ -145,7 +198,8 @@ distributed under the [SIL Open Font License](assets/fonts/OFL.txt); its authors
 and upstream are [the Inter project](https://github.com/rsms/inter). The bundled
 static `Inter_28pt-Black.ttf` is the typeface used by the reference composition.
 The wallpaper was edited with the built-in image_gen tool; its exact prompt is
-in `assets/wallpaper-generation.json`. The title-bar image is a seed asset;
+in `assets/wallpaper-generation.json`. The teaser's beat, `assets/agent-teaser-beat.wav`,
+was synthesized in code. The title-bar image is a seed asset;
 recording refreshes it from Beutl's current production title row. Native traffic
 lights are composited because AppKit chrome is not in the Headless framebuffer.
 

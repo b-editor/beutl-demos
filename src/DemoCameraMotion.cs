@@ -3,7 +3,8 @@
 // Normalized source coordinates survive changes to capture size and UI layout.
 internal sealed record DemoCameraTarget(double X, double Y);
 internal sealed record DemoPointerFrame(double X, double Y, bool Focus, string? Checkpoint = null, string? Caption = null,
-    DemoCameraTarget? CameraTarget = null, string Cursor = "Arrow", DemoCameraTarget? GraphTarget = null);
+    DemoCameraTarget? CameraTarget = null, string Cursor = "Arrow", DemoCameraTarget? GraphTarget = null,
+    bool CursorHidden = false, double? ZoomOverride = null, string? Badge = null, string? Overlay = null);
 internal sealed record DemoMotionRecording(int Width, int Height, int FrameRate, List<DemoPointerFrame> Frames, double RenderScale = 1)
 {
     public int LogicalWidth => (int)Math.Round(Width / RenderScale);
@@ -26,6 +27,8 @@ internal sealed record DemoCameraSettings
     public double RenderScale { get; init; } = 2;
     public string? WallpaperPath { get; init; }
     public string? TitleBarPath { get; init; }
+    // Of the window in a 1080p frame. Without one it depends on whether a title bar is drawn above the capture.
+    public double? CornerRadius { get; init; }
 
     public static async Task<DemoCameraSettings> LoadAsync(string path)
     {
@@ -50,6 +53,7 @@ internal sealed record DemoCameraSettings
             || !double.IsFinite(LookAheadSeconds) || LookAheadSeconds is < 0 or > 0.5
             || !double.IsFinite(DeadZone) || DeadZone is < 0 or > 0.2
             || !double.IsFinite(Inset) || Inset is < 0 or > 0.15
+            || CornerRadius is < 0 or > 60 or double.NaN
             || WindowWidth is < 640 or > 3840 || WindowHeight is < 480 or > 2160
             || !double.IsFinite(RenderScale) || RenderScale is < 1 or > 3)
             throw new ArgumentOutOfRangeException(nameof(DemoCameraSettings), "Invalid camera settings; see the documented ranges.");
@@ -67,13 +71,14 @@ internal static class DemoCameraMotion
             || f.GraphTarget is { } graph && !ValidPoint(graph.X, graph.Y)))
             throw new ArgumentException("Pointer samples must lie within the normalized source frame.", nameof(frames));
         var poses = new DemoCameraPose[frames.Count];
+        double maximumZoom = frames.Select(f => f.ZoomOverride ?? 1).Prepend(Math.Max(settings.Zoom, settings.GraphZoom)).Max();
         double x = 0.5, y = 0.5, zoom = 1, vx = 0, vy = 0, vz = 0, targetX = 0.5, targetY = 0.5;
         double dt = 1d / frameRate;
         int lookAhead = (int)Math.Round(settings.LookAheadSeconds * frameRate);
         for (int i = 0; i < frames.Count; i++)
         {
             DemoPointerFrame current = frames[i];
-            bool graphFocus = current.GraphTarget != null && settings.GraphZoom > 1;
+            bool graphFocus = current.ZoomOverride == null && current.GraphTarget != null && settings.GraphZoom > 1;
             if (current.Focus || graphFocus)
             {
                 if ((graphFocus ? current.GraphTarget : current.CameraTarget) is { } target)
@@ -97,12 +102,12 @@ internal static class DemoCameraMotion
             {
                 targetX = targetY = 0.5;
             }
-            double targetZoom = graphFocus ? settings.GraphZoom : current.Focus ? settings.Zoom : 1;
+            double targetZoom = current.ZoomOverride ?? (graphFocus ? settings.GraphZoom : current.Focus ? settings.Zoom : 1);
             double targetHalf = 0.5 / targetZoom;
             Step(ref x, ref vx, Math.Clamp(targetX, targetHalf, 1 - targetHalf), settings.PanSeconds, dt);
             Step(ref y, ref vy, Math.Clamp(targetY, targetHalf, 1 - targetHalf), settings.PanSeconds, dt);
             Step(ref zoom, ref vz, targetZoom, settings.ZoomSeconds, dt);
-            zoom = Math.Clamp(zoom, 1, Math.Max(settings.Zoom, settings.GraphZoom));
+            zoom = Math.Clamp(zoom, 1, maximumZoom);
             double half = 0.5 / zoom;
             poses[i] = new DemoCameraPose(Math.Clamp(x, half, 1 - half), Math.Clamp(y, half, 1 - half), zoom);
         }

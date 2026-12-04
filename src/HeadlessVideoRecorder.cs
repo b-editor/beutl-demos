@@ -5,6 +5,7 @@ using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
+using Beutl.Testing.Headless;
 
 namespace Beutl.HeadlessUITests.Demos;
 
@@ -21,12 +22,15 @@ internal sealed class HeadlessVideoRecorder : IAsyncDisposable
     private readonly Func<DemoPointerFrame>? _pointer;
     private readonly List<DemoPointerFrame> _frames = [];
     private readonly DemoCursorOverlay _cursor = new();
+    private readonly FrameClock? _clock;
 
+    // With motion in real time, a frame takes the UI's animations on by as long as it takes to capture. Otherwise they run on a
+    // clock that each recorded frame moves by its own length, so they play at the speed a person sees them in the app.
     public HeadlessVideoRecorder(Window window, string outputPath, int frameRate, Func<DemoPointerFrame>? pointer = null,
-        bool encodeVideo = true)
+        bool encodeVideo = true, bool motionInRealTime = true)
     {
         Dispatcher.UIThread.VerifyAccess();
-        if (frameRate is < 1 or > 60) throw new ArgumentOutOfRangeException(nameof(frameRate));
+        if (frameRate is < 1 or > 60 || !motionInRealTime && 60 % frameRate != 0) throw new ArgumentOutOfRangeException(nameof(frameRate));
         using WriteableBitmap frame = window.CaptureRenderedFrame()
             ?? throw new InvalidOperationException("The headless editor did not render a frame.");
         _window = window;
@@ -44,6 +48,7 @@ internal sealed class HeadlessVideoRecorder : IAsyncDisposable
         _pointer = pointer;
         if (pointer != null) _cursor.SaveAssets(Path.Combine(Path.GetDirectoryName(_outputPath)!, "macos-cursors"));
         if (encodeVideo) _encoder = new DemoVideoEncoder(outputPath, _width, _height, frameRate, format);
+        if (!motionInRealTime) _clock = new FrameClock(window);
     }
 
     public int FrameRate { get; }
@@ -62,12 +67,12 @@ internal sealed class HeadlessVideoRecorder : IAsyncDisposable
     {
         Dispatcher.UIThread.VerifyAccess();
         DemoPointerFrame? pointer = _pointer?.Invoke();
-        using (WriteableBitmap frame = _window.CaptureRenderedFrame()
+        using (WriteableBitmap frame = (_clock == null ? _window.CaptureRenderedFrame() : DrawNextFrame(_clock))
             ?? throw new InvalidOperationException("Headless frame capture returned null."))
         {
             if (frame.PixelSize.Width != _width || frame.PixelSize.Height != _height)
                 throw new InvalidOperationException("Window dimensions changed during recording.");
-            if (pointer != null) _cursor.Draw(frame, pointer);
+            if (pointer is { CursorHidden: false }) _cursor.Draw(frame, pointer);
             if (stillPath != null) frame.Save(stillPath, PngBitmapEncoderOptions.Default);
             if (_encoder != null)
             {
@@ -82,9 +87,23 @@ internal sealed class HeadlessVideoRecorder : IAsyncDisposable
         FrameCount++;
     }
 
+    // CaptureRenderedFrame draws again and again until nothing asks to be drawn, and motion always does.
+    private WriteableBitmap? DrawNextFrame(FrameClock clock)
+    {
+        for (int tick = 0; tick < 60 / FrameRate; tick++) clock.NextFrame();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        return _window.GetLastRenderedFrame();
+    }
+
     public async Task HoldAsync(double seconds)
     {
         int count = (int)Math.Round(seconds * FrameRate);
+        if (_clock != null)
+        {
+            // The agent tab is never settled while the agent works.
+            for (int i = 0; i < count; i++) await FrameAsync();
+            return;
+        }
         if (count == 0) return;
         await FrameAsync();
         // The scenario deliberately holds a settled UI. Reuse that frame instead of repainting it
@@ -111,6 +130,7 @@ internal sealed class HeadlessVideoRecorder : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        _clock?.Dispose();
         _cursor.Dispose();
         if (_encoder != null) await _encoder.DisposeAsync();
     }

@@ -73,6 +73,7 @@ internal static class DemoCameraRenderer
             using var source = new SKBitmap(info);
             using var output = new SKBitmap(new SKImageInfo(OutputWidth, OutputHeight, SKColorType.Bgra8888, SKAlphaType.Opaque));
             using var canvas = new SKCanvas(output);
+            using var overlay = new DemoAgentOverlay(recording.Frames, OutputWidth, OutputHeight);
             var pixels = new byte[checked(recording.Width * recording.Height * 4)];
             var outputPixels = new byte[checked(OutputWidth * OutputHeight * 4)];
             for (int frame = 0; frame < poses.Length; frame++)
@@ -81,6 +82,7 @@ internal static class DemoCameraRenderer
                 await decoder.StandardOutput.BaseStream.ReadExactlyAsync(pixels, timeout.Token);
                 pixels.AsSpan().CopyTo(source.GetPixelSpan());
                 composer.Draw(canvas, source, poses[frame]);
+                overlay.Draw(canvas, frame);
                 output.GetPixelSpan().CopyTo(outputPixels);
                 await encoder.WriteAsync(outputPixels);
                 if (recording.Frames[frame].Checkpoint is { } checkpoint)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the Beutl landing-page recording in an isolated app checkout."""
+"""Reproduce the Beutl demo recordings in an isolated app checkout."""
 
 import argparse
 import json
@@ -14,6 +14,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj"
 SCENARIO = "Beutl.HeadlessUITests.Demos.HeroDemoCaptureTests."
+AGENT_TEST = "Beutl.HeadlessUITests.Demos.AgentDemoCaptureTests.Record_agent_workflow"
 WEB_ASSET_LIMIT = 25 * 1024 * 1024
 
 
@@ -66,13 +67,17 @@ def prepare(args):
 def run_scenario(args):
     checkout = prepare(args)
     command = args.command
+    # The pinned revision decides the .NET version (net10.0 before 2.0.0-preview.12, net11.0 after).
+    framework = re.search(r"<TargetFrameworks?>([^;<]+)",
+                          (checkout / PROJECT).read_text()).group(1).strip()
     env = os.environ.copy()
     env.update(BEUTL_DEMO_CULTURE="en-US", BEUTL_REQUIRE_GPU="1",
                BEUTL_DEMO_STILLS_ONLY="1" if command == "preview" else "0",
                BEUTL_DEMO_CAPTURE_ONLY="0",
                BEUTL_DEMO_OUTPUT_DIR=str(Path(args.output).resolve()),
                BEUTL_DEMO_CAMERA_SETTINGS=str(Path(args.settings).resolve()))
-    if command in {"check", "record", "preview"}:
+    env["BEUTL_DEMO_ASSETS"] = str(ROOT / "assets")
+    if command in {"check", "record", "preview", "agent"}:
         if sys.platform != "darwin":
             raise RuntimeError("The macOS presentation uses native AppKit cursors; run it on macOS.")
         cursor_dir = ROOT / ".cache/macos-cursors"
@@ -83,6 +88,17 @@ def run_scenario(args):
         if not args.capture:
             raise ValueError(f"{command} requires --capture /path/to/hero-capture-directory")
         env["BEUTL_DEMO_SOURCE_DIR"] = str(Path(args.capture).resolve())
+    if command == "agent":
+        env["BEUTL_DEMO_STILLS_ONLY"] = "1" if args.stills else "0"
+        env["BEUTL_DEMO_DIRTY_REGIONS"] = "1"
+        # The agent tab starts this as its MCP server, as the app does; the test project builds it.
+        env["BEUTL_DEMO_DOTNET"] = str(Path(shutil.which("dotnet")).resolve())
+        env["BEUTL_DEMO_MCP"] = str(checkout / "src/Beutl.AgentToolkit.Mcp/bin/Release" / framework / "Beutl.AgentToolkit.Mcp.dll")
+        claude = shutil.which("claude")
+        if not claude:
+            raise RuntimeError("The agent scenario runs the installed Claude Code; `claude` is not on PATH.")
+        env["BEUTL_DEMO_CLAUDE"] = str(Path(claude).resolve())
+        env["BEUTL_DEMO_CLAUDE_VERSION"] = run([claude, "--version"], capture=True).split()[0]
     methods = {
         "record": "Record_hero_editorial_workflow", "preview": "Record_hero_editorial_workflow",
         "camera": "Render_camera_from_recording", "verify": "Verify_saved_hero_composition",
@@ -92,16 +108,31 @@ def run_scenario(args):
                  "FullyQualifiedName~Demos.DemoGraphFramingTests|"
                  "FullyQualifiedName~GraphEditorInteractionTests.Fit_all_|"
                  "FullyQualifiedName~GraphEditorInteractionTests.Ruler_zoom_at_the_time_scale_limit_does_not_pan|"
-                 "FullyQualifiedName~Demos.DemoFrameComposerTests") if command == "check" else (
-                     "FullyQualifiedName=" + SCENARIO + methods[command])
-    # The pinned revision decides the .NET version (net10.0 before 2.0.0-preview.12, net11.0 after).
-    framework = re.search(r"<TargetFrameworks?>([^;<]+)",
-                          (checkout / PROJECT).read_text()).group(1).strip()
+                 "FullyQualifiedName~Demos.DemoFrameComposerTests|"
+                 "FullyQualifiedName~Demos.DemoAgentOverlayTests") if command == "check" else (
+                     "FullyQualifiedName=" + (AGENT_TEST if command == "agent" else SCENARIO + methods[command]))
     invocation = ["dotnet", "test", PROJECT, "-c", "Release", "-f", framework,
                   "--filter", selection, "--logger", "console;verbosity=normal"]
     if args.no_build:
         invocation += ["--no-build", "--no-restore"]
     run(invocation, cwd=checkout, env=env)
+    if command == "agent" and not args.stills:
+        assemble_agent(max(Path(args.output).resolve().glob("agent-*/"), key=lambda path: path.name))
+
+
+def assemble_agent(capture):
+    """Follow the recorded walkthrough with the finished teaser and end card, which carry the only audio."""
+    ffmpeg = os.environ.get("BEUTL_DEMO_FFMPEG", "ffmpeg")
+    editor = capture / "editor-demo-camera.mp4"
+    delay = round(float(probe(editor)["format"]["duration"]) * 1000)
+    output = capture / "agent-demo.mp4"
+    run([ffmpeg, "-hide_banner", "-v", "error", "-xerror", "-y", "-i", editor, "-i", capture / "agent-finale.mp4",
+         "-i", capture / "teaser-beat.wav", "-filter_complex",
+         f"[0:v][1:v]concat=n=2:v=1:a=0[v];[2:a]adelay={delay}:all=1,apad[a]",
+         "-map", "[v]", "-map", "[a]", "-shortest", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", output])
+    print(f"Finished: {output}", flush=True)
 
 
 def probe(path):
@@ -167,7 +198,7 @@ def web_assets(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ["prepare", "check", "preview", "record", "camera", "verify"]:
+    for command in ["prepare", "check", "preview", "record", "camera", "verify", "agent"]:
         sub = commands.add_parser(command)
         sub.add_argument("--source", help="Fetch the pinned revision from a local Beutl clone instead of GitHub")
         sub.add_argument("--revision", help="Try another full Beutl commit SHA in a separate managed checkout")
@@ -175,6 +206,8 @@ def main():
         sub.add_argument("--settings", default=str(ROOT / "config/camera.json"))
         sub.add_argument("--output", default=str(ROOT / "captures"))
         sub.add_argument("--capture", help="Existing capture directory for camera/verify")
+        if command == "agent":
+            sub.add_argument("--stills", action="store_true", help="Replay the whole workflow but only save its checkpoints")
     web = commands.add_parser("web-assets")
     web.add_argument("--video", required=True)
     web.add_argument("--web", required=True)

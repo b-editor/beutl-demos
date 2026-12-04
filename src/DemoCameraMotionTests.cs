@@ -82,6 +82,18 @@ public sealed class DemoCameraMotionTests
     }
 
     [Test]
+    public void A_shot_can_set_its_own_zoom_even_over_a_graph()
+    {
+        var target = new DemoCameraTarget(0.5, 0.6);
+        DemoPointerFrame[] frames = Enumerable.Repeat(new DemoPointerFrame(0.9, 0.9, true, CameraTarget: target,
+            GraphTarget: new DemoCameraTarget(0.1, 0.1), ZoomOverride: 1.9), 180).ToArray();
+        DemoCameraPose pose = DemoCameraMotion.Plan(frames, 30, new DemoCameraSettings { GraphZoom = 1.35 })[^1];
+        Assert.That(pose.Zoom, Is.EqualTo(1.9).Within(1e-6), "A shot may be closer than the settings' zoom.");
+        Assert.That(pose.X, Is.EqualTo(target.X).Within(1e-6));
+        Assert.That(pose.Y, Is.EqualTo(target.Y).Within(1e-6));
+    }
+
+    [Test]
     public void Camera_timing_is_consistent_at_thirty_and_sixty_fps()
     {
         var focus = new DemoPointerFrame(0.8, 0.2, true);

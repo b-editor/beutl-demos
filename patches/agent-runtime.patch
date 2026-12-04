@@ -1,0 +1,38 @@
+diff --git a/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj b/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
+--- a/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
++++ b/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
+@@ -86,4 +86,18 @@
+           SkipUnchangedFiles="true" />
+   </Target>
+ 
++  <!-- The agent demo runs the agent tab's own worker and MCP server, as the app does. -->
++  <ItemGroup>
++    <ProjectReference Include="..\..\src\Beutl.AgentToolkit.Mcp\Beutl.AgentToolkit.Mcp.csproj"
++                      ReferenceOutputAssembly="false" Private="false" />
++  </ItemGroup>
++  <Target Name="CopyAgentWorkerForDemos" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
++    <ItemGroup>
++      <DemoAgentWorkerFiles Include="..\..\src\Beutl.Agents.Worker\bin\$(Configuration)\$(TargetFramework)\**\*" />
++    </ItemGroup>
++    <Copy SourceFiles="@(DemoAgentWorkerFiles)"
++          DestinationFiles="@(DemoAgentWorkerFiles->'$(OutDir)Beutl.Agents.Worker\%(RecursiveDir)%(Filename)%(Extension)')"
++          SkipUnchangedFiles="true" />
++  </Target>
++
+ </Project>
+diff --git a/tests/Beutl.HeadlessUITests/TestAppBuilder.cs b/tests/Beutl.HeadlessUITests/TestAppBuilder.cs
+--- a/tests/Beutl.HeadlessUITests/TestAppBuilder.cs
++++ b/tests/Beutl.HeadlessUITests/TestAppBuilder.cs
+@@ -27,6 +27,12 @@
+         return AppBuilder.Configure<TestApp>()
+             .UseReactiveUI(builder => builder.WithMainThreadScheduler(UiThreadScheduler.Instance))
+             .UseSkia()
++            // While the agent works, its tab and the title bar animate at once. Drawn as one region, they would take the whole
++            // window with them, the preview in full quality included, in every frame.
++            .With(new Avalonia.Rendering.Composition.CompositionOptions
++            {
++                UseRegionDirtyRectClipping = Environment.GetEnvironmentVariable("BEUTL_DEMO_DIRTY_REGIONS") == "1"
++            })
+             .With(UiFonts.CreateFontManagerOptions(System.Globalization.CultureInfo.CurrentUICulture))
+             .With<IStorageProviderFactory>(new TestStorageProviderFactory())
+             .UseHeadless(HeadlessOptions);
