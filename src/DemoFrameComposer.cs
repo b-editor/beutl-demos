@@ -30,7 +30,7 @@ internal sealed class DemoFrameComposer : IDisposable
         var window = SKRect.Create((width - outerWidth) / 2, (height - outerHeight) / 2, outerWidth, outerHeight);
         _title = new SKRect(window.Left, window.Top, window.Right, window.Top + titleHeight * scale);
         _content = new SKRect(window.Left, _title.Bottom, window.Right, window.Bottom);
-        float radius = (_titleBar == null ? 18 : 12) * height / 1080f;
+        float radius = (float)(settings.CornerRadius ?? (_titleBar == null ? 18 : 12)) * height / 1080f;
         _clip = new SKRoundRect(window, radius, radius);
         _background = new SKBitmap(new SKImageInfo(width, height, SKColorType.Bgra8888, SKAlphaType.Opaque));
         using var backdrop = new SKCanvas(_background);

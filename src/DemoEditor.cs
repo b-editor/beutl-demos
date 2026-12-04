@@ -48,23 +48,21 @@ internal readonly record struct DemoAdjustment(float Value, double Seconds);
 internal sealed class DemoEditor
 {
     private readonly EditViewModel _editor;
-    private readonly GraphEditorTabViewModel _graph;
     private readonly DemoCursorState _cursor;
     private Point _pointer = new(700, 380);
     private bool _focusCamera;
     private DemoCameraTarget? _cameraTarget;
     private DemoCameraTarget? _graphCameraTarget;
     private string? _instruction;
+    private bool _cursorHidden;
+    private double? _zoomOverride;
 
-    public DemoEditor(EditViewModel editor, int width, int height, double renderScale)
+    // Shows the editor alone, or the whole app as its main window has it: the title bar, the project list and the editor.
+    public DemoEditor(EditViewModel editor, int width, int height, double renderScale, bool showsWholeApp = false)
     {
         _editor = editor;
-        Window = new Window
-        {
-            Width = width,
-            Height = height,
-            Content = new EditView { DataContext = editor }
-        };
+        Window = new Window { Width = width, Height = height };
+        if (!showsWholeApp) Window.Content = new EditView { DataContext = editor };
         // The app's configuration, fonts and notifications reach controls through their window, as in ControlHost.
         ControlHost.ConfigureWindow?.Invoke(Window);
         _cursor = new DemoCursorState(Window);
@@ -75,21 +73,52 @@ internal sealed class DemoEditor
         });
         MovePointer(_pointer);
         Window.Show();
+        if (showsWholeApp)
+        {
+            Window.Bind(TemplatedControl.BackgroundProperty, Window.GetResourceObservable("MainWindowBackground"));
+            // Attached once the window is open, the app keeps its startup notices and dialogs to itself.
+            var shell = new MainView { DataContext = TestShell.MainViewModel };
+            DemoMacTitleBar.AddTrafficLights(shell);
+            Window.Content = shell;
+        }
         Window.SetRenderScaling(renderScale);
         HeadlessTestHelpers.Render(3);
         Assert.That(Window.ClientSize, Is.EqualTo(new Size(width, height)), "DPI must not change the logical UI layout.");
         Assert.That(Window.RenderScaling, Is.EqualTo(renderScale));
+        // The whole app keeps the dock layout its project was made with, where the graph editor opens once it is needed.
+        if (showsWholeApp) return;
         Timeline.Options.Value = Timeline.Options.Value with { Scale = 0.85f };
         // Keep one reusable graph in the bottom dock, like a workspace arranged before recording.
-        _graph = new GraphEditorTabViewModel(editor);
-        _editor.DockHost.OpenToolTab(_graph, _editor.DockHost.Factory.GetAnchoredDock(DockAnchor.Bottom));
+        _editor.DockHost.OpenToolTab(new GraphEditorTabViewModel(editor), _editor.DockHost.Factory.GetAnchoredDock(DockAnchor.Bottom));
         _editor.OpenToolTab(Timeline);
         HeadlessTestHelpers.Render(2);
     }
 
     public Window Window { get; }
+
+    // How much longer than usual the pointer travels, and how long it rests on a target before it presses there.
+    public double TravelScale { get; init; } = 1;
+    public double PressDelay { get; init; }
+
+    // Text the camera pass draws over the finished frame while these are set, the badge in its corner.
+    public string? Badge { get; set; }
+    public string? Overlay { get; set; }
     public TimelineTabViewModel Timeline => _editor.FindToolTab<TimelineTabViewModel>()
         ?? throw new InvalidOperationException("The editor's Timeline tab is missing.");
+
+    private GraphEditorTabViewModel? Graph => _editor.FindToolTab<GraphEditorTabViewModel>();
+
+    private bool ShowsGraph => Graph is { IsSelected.Value: true };
+
+    public bool GraphToolbarWraps
+    {
+        get
+        {
+            WrapPanel toolbar = Window.GetVisualDescendants().OfType<WrapPanel>()
+                .Single(panel => panel is { Name: "GraphToolbar", IsEffectivelyVisible: true });
+            return toolbar.Children.Max(item => item.Bounds.Top) >= toolbar.Children.Min(item => item.Bounds.Bottom);
+        }
+    }
 
     public Element Element(string name) => _editor.Scene.Children.Single(e => e.Name.Value == name);
 
@@ -110,9 +139,48 @@ internal sealed class DemoEditor
 
     public DemoPointerFrame CapturePointer() => new(
         Math.Clamp(_pointer.X / Window.ClientSize.Width, 0, 1),
-        Math.Clamp(_pointer.Y / Window.ClientSize.Height, 0, 1), _focusCamera && !_graph.IsSelected.Value,
+        Math.Clamp(_pointer.Y / Window.ClientSize.Height, 0, 1), _focusCamera && (!ShowsGraph || _zoomOverride != null),
         Caption: _instruction, CameraTarget: _cameraTarget, Cursor: _cursor.At(_pointer),
-        GraphTarget: _graph.IsSelected.Value ? _graphCameraTarget : null);
+        GraphTarget: ShowsGraph ? _graphCameraTarget : null, CursorHidden: _cursorHidden,
+        ZoomOverride: _focusCamera ? _zoomOverride : null, Badge: Badge, Overlay: Overlay);
+
+    // An agent works without a mouse; the arrow appears when a person takes over.
+    public void HideCursor() => _cursorHidden = true;
+
+    public void RevealCursor(double x, double y)
+    {
+        _cursorHidden = false;
+        MovePointer(new Point(x * Window.ClientSize.Width, y * Window.ClientSize.Height));
+        Window.MouseMove(_pointer);
+    }
+
+    public void FrameOn(Control control, double zoom) => FrameOn(CenterOf(control), zoom);
+
+    public void FrameOn(DemoCameraTarget target, double zoom)
+    {
+        _cameraTarget = target;
+        _graphCameraTarget = null;
+        _focusCamera = true;
+        _zoomOverride = zoom;
+    }
+
+    public void FrameOverview()
+    {
+        _cameraTarget = null;
+        _graphCameraTarget = null;
+        _focusCamera = false;
+        _zoomOverride = null;
+    }
+
+    public async Task SweepAsync(HeadlessVideoRecorder recorder, double start, double end, double seconds)
+    {
+        int frames = Math.Max(1, (int)Math.Round(seconds * recorder.FrameRate));
+        for (int frame = 0; frame < frames; frame++)
+        {
+            await SeekAsync(start + (end - start) * frame / frames);
+            await recorder.FrameAsync();
+        }
+    }
 
     public async Task FramePropertyAsync(Guid owner, string name, HeadlessVideoRecorder recorder)
     {
@@ -211,10 +279,10 @@ internal sealed class DemoEditor
     public async Task SelectAsync(string name, HeadlessVideoRecorder recorder)
     {
         await ShowTimelineAsync(recorder);
-        if (_graph.Element.Value != Element(name))
+        if (Graph is { } graph && graph.Element.Value != Element(name))
         {
-            _graph.Element.Value = null;
-            _graph.Select(null);
+            graph.Element.Value = null;
+            graph.Select(null);
         }
         HeadlessTestHelpers.Render();
         Element element = Element(name);
@@ -309,7 +377,7 @@ internal sealed class DemoEditor
         Point from = _pointer;
         double distance = Math.Sqrt(Math.Pow(destination.X - from.X, 2) + Math.Pow(destination.Y - from.Y, 2));
         if (distance < 0.5) return;
-        double travelSeconds = Math.Clamp(0.35 + distance / 2100, 0.45, 0.95);
+        double travelSeconds = Math.Clamp(0.35 + distance / 2100, 0.45, 0.95) * TravelScale;
         int frames = Math.Max(1, (int)Math.Round(recorder.FrameRate * travelSeconds));
         for (int frame = 1; frame <= frames; frame++)
         {
@@ -321,15 +389,43 @@ internal sealed class DemoEditor
         }
     }
 
-    private async Task ClickAsync(Control target, HeadlessVideoRecorder recorder, Point? position = null)
+    // Drags from one point of the control to another, drawing the preview as it follows.
+    public async Task DragAsync(Control control, Point from, Point to, double seconds, HeadlessVideoRecorder recorder)
+    {
+        await PointAtAsync(control, recorder, from);
+        Point start = _pointer;
+        await recorder.HoldAsync(PressDelay);
+        Window.MouseDown(start, MouseButton.Left);
+        try
+        {
+            int frames = (int)Math.Round(seconds * recorder.FrameRate);
+            for (int frame = 1; frame <= frames; frame++)
+            {
+                double t = (double)frame / frames;
+                t = t * t * (3 - 2 * t);
+                MovePointer(start + (to - from) * t);
+                Window.MouseMove(_pointer, RawInputModifiers.LeftMouseButton);
+                await SeekAsync(_editor.Player.CurrentFrame.Value.ToSeconds());
+                await recorder.FrameAsync();
+            }
+            await recorder.HoldAsync(PressDelay);
+        }
+        finally { Window.MouseUp(_pointer, MouseButton.Left); }
+        HeadlessTestHelpers.Settle();
+    }
+
+    public async Task ClickAsync(Control target, HeadlessVideoRecorder recorder, Point? position = null)
     {
         await PointAtAsync(target, recorder, position);
+        await recorder.HoldAsync(PressDelay);
         // Resolve again after the pointer travel in case an expander changed the layout.
         Point hit = target.TranslatePoint(position ?? new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), Window)
             ?? throw new InvalidOperationException("The click target detached while moving the pointer.");
         MovePointer(hit);
         Window.MouseMove(hit);
         Window.MouseDown(_pointer, MouseButton.Left);
+        // Long enough to see the control pressed.
+        await recorder.HoldAsync(PressDelay / 3);
         Window.MouseUp(_pointer, MouseButton.Left);
         HeadlessTestHelpers.Settle();
         await recorder.TransitionAsync(0.35);
@@ -462,7 +558,7 @@ internal sealed class DemoEditor
                 $"Graph tree button did not receive the click at {_pointer}; hit: {Window.InputHitTest(_pointer)?.GetType().Name}.");
             Assert.That(_pointer.Y, Is.LessThanOrEqualTo(Window.ClientSize.Height - 32));
             Assert.That(item.Animation!.KeyFrames.Count, Is.EqualTo(count + 1),
-                $"CanAnimate={item.CanAnimate.Value}, selectedGraph={_graph.SelectedAnimation.Value != null}, currentItem={ReferenceEquals(insert.DataContext, item)}.");
+                $"CanAnimate={item.CanAnimate.Value}, selectedGraph={Graph?.SelectedAnimation.Value != null}, currentItem={ReferenceEquals(insert.DataContext, item)}.");
             Assert.That(item.HasKeyFrame.Value, Is.True);
             await recorder.CheckpointAsync($"{name}-tree-key-{count + 1}");
         }
@@ -599,13 +695,16 @@ internal sealed class DemoEditor
         await recorder.HoldAsync(0.4);
     }
 
-    public async Task FitGraphAsync(HeadlessVideoRecorder recorder)
+    public async Task FitGraphAsync(HeadlessVideoRecorder recorder, bool movesCamera = true)
     {
-        // Leave the inspector crop before touching controls at the bottom of the window.
-        if (CapturePointer().Focus) await OverviewAsync(recorder, 1.2);
-        else _focusCamera = false;
         GraphEditorView view = Window.GetVisualDescendants().OfType<GraphEditorView>().Single(v => v.IsEffectivelyVisible);
-        _graphCameraTarget = CenterOf(view);
+        if (movesCamera)
+        {
+            // Leave the inspector crop before touching controls at the bottom of the window.
+            if (CapturePointer().Focus) await OverviewAsync(recorder, 1.2);
+            else _focusCamera = false;
+            _graphCameraTarget = CenterOf(view);
+        }
         var model = (GraphEditorViewModel)view.DataContext!;
         Assert.That(model.Animation.KeyFrames.Count, Is.GreaterThan(1));
         await GraphActionAsync("FitAll", recorder);

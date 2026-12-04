@@ -73,6 +73,7 @@ internal static class DemoCameraRenderer
             using var source = new SKBitmap(info);
             using var output = new SKBitmap(new SKImageInfo(OutputWidth, OutputHeight, SKColorType.Bgra8888, SKAlphaType.Opaque));
             using var canvas = new SKCanvas(output);
+            using var overlay = new DemoAgentOverlay(recording.Frames, OutputWidth, OutputHeight);
             var pixels = new byte[checked(recording.Width * recording.Height * 4)];
             var outputPixels = new byte[checked(OutputWidth * OutputHeight * 4)];
             for (int frame = 0; frame < poses.Length; frame++)
@@ -81,13 +82,19 @@ internal static class DemoCameraRenderer
                 await decoder.StandardOutput.BaseStream.ReadExactlyAsync(pixels, timeout.Token);
                 pixels.AsSpan().CopyTo(source.GetPixelSpan());
                 composer.Draw(canvas, source, poses[frame]);
+                overlay.Draw(canvas, frame);
                 output.GetPixelSpan().CopyTo(outputPixels);
                 await encoder.WriteAsync(outputPixels);
                 if (recording.Frames[frame].Checkpoint is { } checkpoint)
                 {
-                    string name = Path.GetFileNameWithoutExtension(outputPath) + "-" + Path.GetFileName(checkpoint) + ".png";
-                    using SKData png = output.Encode(SKEncodedImageFormat.Png, 100);
-                    await File.WriteAllBytesAsync(Path.Combine(Path.GetDirectoryName(outputPath)!, name), png.ToArray());
+                    await SaveStillAsync(Path.GetFileNameWithoutExtension(outputPath) + "-" + Path.GetFileName(checkpoint));
+                    if (checkpoint == DemoAgentOverlay.Poster)
+                    {
+                        // The player's controls cover the place of a caption.
+                        composer.Draw(canvas, source, poses[frame]);
+                        overlay.Draw(canvas, frame, badgeOnly: true);
+                        await SaveStillAsync("agent-demo-poster");
+                    }
                 }
             }
             using var completionTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
@@ -96,6 +103,12 @@ internal static class DemoCameraRenderer
             await decoder.WaitForExitAsync(completionTimeout.Token);
             if (decoder.ExitCode != 0) throw new InvalidOperationException($"Video decoding failed: {await errors}");
             await encoder.CompleteAsync();
+
+            async Task SaveStillAsync(string name)
+            {
+                using SKData png = output.Encode(SKEncodedImageFormat.Png, 100);
+                await File.WriteAllBytesAsync(Path.Combine(Path.GetDirectoryName(outputPath)!, name + ".png"), png.ToArray());
+            }
         }
         finally
         {
