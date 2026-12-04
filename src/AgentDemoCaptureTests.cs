@@ -44,7 +44,7 @@ public sealed class AgentDemoCaptureTests
     {
         Assert.That(Environment.GetEnvironmentVariable("BEUTL_DEMO_CULTURE"), Is.EqualTo("en-US"));
         Assert.That(TestGpu.IsAvailable, Is.True, TestGpu.UnavailableReason);
-        ClearProjectsFolder();
+        await using FileStream marker = CreateProjectsFolder();
         await TestReset.ResetShellAsync();
         using (Stream font = typeof(AgentDemoCaptureTests).Assembly.GetManifestResourceStream("DemoHeroFont.ttf")!)
             TestShell.FontManager.AddFont(font);
@@ -67,8 +67,6 @@ public sealed class AgentDemoCaptureTests
         // Claude Code's throwaway home, with the command that the agent tab runs. It never shows, so it can be a folder that other
         // users of this machine can neither guess nor open.
         string agentHome = Directory.CreateTempSubdirectory("beutl-demo-").FullName;
-        Directory.CreateDirectory(ProjectsFolder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        File.WriteAllText(ProjectsMarker, "");
 
         Application.Current!.RequestedThemeVariant = ThemeVariant.Dark;
         Application.Current.Styles.OfType<FluentAvaloniaTheme>().Single().CustomAccentColor = BeutlDarkBorderTheme.AccentColor;
@@ -136,17 +134,25 @@ public sealed class AgentDemoCaptureTests
             configuration.EditorConfig.EnablePointerLockInProperty.Value = pointerLock;
             ui?.Window.Close();
             await TestReset.ResetShellAsync();
-            ClearProjectsFolder();
+            Directory.Delete(ProjectsFolder, true);
             Directory.Delete(agentHome, true);
         }
     }
 
-    // Deletes only what a recording made there, also one that was stopped before its end.
-    private static void ClearProjectsFolder()
+    // Returns the folder's marker, held open while the recording runs. A second recording then stops here instead of deleting
+    // the project of the first. One that was stopped before its end has let go of it, and what it left is deleted.
+    private static FileStream CreateProjectsFolder()
     {
-        if (!Directory.Exists(ProjectsFolder)) return;
-        Assert.That(File.Exists(ProjectsMarker), Is.True, $"{ProjectsFolder} is not the recording's own. Move it away: the recording needs the path.");
-        Directory.Delete(ProjectsFolder, true);
+        if (Directory.Exists(ProjectsFolder))
+        {
+            Assert.That(File.Exists(ProjectsMarker), Is.True, $"{ProjectsFolder} is not the recording's own. Move it away: the recording needs the path.");
+            HoldMarker(FileMode.Open).Dispose();
+            Directory.Delete(ProjectsFolder, true);
+        }
+        Directory.CreateDirectory(ProjectsFolder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        return HoldMarker(FileMode.CreateNew);
+
+        static FileStream HoldMarker(FileMode mode) => new(ProjectsMarker, mode, FileAccess.ReadWrite, FileShare.None);
     }
 
     // What the Create New Project dialog does when its Agent dock layout is picked.

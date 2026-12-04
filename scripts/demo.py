@@ -97,7 +97,12 @@ def run_scenario(args):
         claude = shutil.which("claude")
         if not claude:
             raise RuntimeError("The agent scenario runs the installed Claude Code; `claude` is not on PATH.")
-        env["BEUTL_DEMO_CLAUDE"] = str(Path(claude).resolve())
+        binary = Path(claude).resolve()
+        with open(binary, "rb") as file:
+            if file.read(2) == b"#!":
+                raise RuntimeError("The agent scenario starts Claude Code with an empty environment, where its npm script "
+                                   "finds no Node.js. Install Claude Code with its native installer.")
+        env["BEUTL_DEMO_CLAUDE"] = str(binary)
         env["BEUTL_DEMO_CLAUDE_VERSION"] = run([claude, "--version"], capture=True).split()[0]
     methods = {
         "record": "Record_hero_editorial_workflow", "preview": "Record_hero_editorial_workflow",

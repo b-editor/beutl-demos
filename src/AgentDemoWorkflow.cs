@@ -147,7 +147,7 @@ internal sealed class AgentDemoWorkflow(
         ui.Overlay = GenerativeUiCaption;
         await EndTurnAsync(reply, "Four ways to hit it. Pick one.");
         await video.HoldAsync(1.2);
-        await video.CheckpointAsync("s6-options");
+        await video.CheckpointAsync(DemoAgentOverlay.Poster);
         await video.HoldAsync(2.6);
 
         Shot("S7 pick one");
@@ -258,7 +258,7 @@ internal sealed class AgentDemoWorkflow(
 
     private async Task<DemoModelReply> NextAsync()
     {
-        DemoModelReply reply = await endpoint.NextRequestAsync();
+        DemoModelReply reply = await agent.WaitForRequestAsync(endpoint);
         HeadlessTestHelpers.Settle();
         return reply;
     }

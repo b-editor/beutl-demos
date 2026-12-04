@@ -5,6 +5,8 @@ namespace Beutl.HeadlessUITests.Demos;
 // Fixed text over the finished frame. It stays put while the camera moves underneath it.
 internal sealed class DemoAgentOverlay : IDisposable
 {
+    // The frame that a web player shows before it starts.
+    public const string Poster = "s6-options";
     private const int FadeFrames = 7;
     private readonly IReadOnlyList<DemoPointerFrame> _frames;
     private readonly int _width;
@@ -22,10 +24,10 @@ internal sealed class DemoAgentOverlay : IDisposable
         _display = (assets == null ? null : SKTypeface.FromFile(Path.Combine(assets, "fonts/Inter_28pt-Black.ttf"))) ?? SKTypeface.Default;
     }
 
-    public void Draw(SKCanvas canvas, int frame)
+    public void Draw(SKCanvas canvas, int frame, bool badgeOnly = false)
     {
         if (_frames[frame].Badge is { } badge) DrawBadge(canvas, badge, Alpha(frame, f => f.Badge == badge));
-        if (_frames[frame].Overlay is not { } overlay) return;
+        if (badgeOnly || _frames[frame].Overlay is not { } overlay) return;
         byte alpha = Alpha(frame, f => f.Overlay == overlay);
         string[] parts = overlay.Split('|', 2);
         switch (parts[0])
@@ -59,14 +61,14 @@ internal sealed class DemoAgentOverlay : IDisposable
 
     private void DrawCaption(SKCanvas canvas, string text, byte alpha)
     {
-        // Low enough to leave what a card of the agent tab asks for in view.
-        using var font = new SKFont(_display, 46);
+        // Small enough for the strip that the camera leaves under the window at its lowest.
+        using var font = new SKFont(_display, 38);
         float width = font.MeasureText(text);
-        var box = SKRect.Create((_width - width) / 2 - 30, _height - 92, width + 60, 74);
+        var box = SKRect.Create((_width - width) / 2 - 24, _height - 60, width + 48, 54);
         using var fill = new SKPaint { Color = new SKColor(16, 18, 22, (byte)(alpha * 0.9)), IsAntialias = true };
-        canvas.DrawRoundRect(box, 16, 16, fill);
+        canvas.DrawRoundRect(box, 14, 14, fill);
         using var ink = new SKPaint { Color = new SKColor(243, 239, 230, alpha), IsAntialias = true };
-        canvas.DrawText(text, _width / 2f, box.MidY + 16, SKTextAlign.Center, font, ink);
+        canvas.DrawText(text, _width / 2f, box.MidY + 13, SKTextAlign.Center, font, ink);
     }
 
     private void DrawKeys(SKCanvas canvas, string keys, byte alpha)

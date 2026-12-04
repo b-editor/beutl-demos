@@ -133,6 +133,14 @@ internal sealed class DemoAgentTab
         _window.KeyReleaseQwerty(PhysicalKey.Enter, RawInputModifiers.None);
     }
 
+    // Resolves once the agent asks the model what to do next, which it does only after its last tool has returned.
+    public async Task<DemoModelReply> WaitForRequestAsync(DemoAgentEndpoint endpoint)
+    {
+        DemoModelReply? request = null;
+        await WaitAsync(() => endpoint.TryTakeRequest(out request), "Claude Code did not ask the model what to do next.");
+        return request!;
+    }
+
     // The timeline folds consecutive tools that are done into one row.
     private AgentToolItem[] Tools => [.. _model.Timeline.SelectMany(item => item switch
     {
@@ -215,7 +223,7 @@ internal sealed class DemoAgentTab
     {
         try
         {
-            await HeadlessTestHelpers.WaitUntilAsync(condition, TimeSpan.FromSeconds(60), message);
+            await HeadlessTestHelpers.WaitUntilAsync(condition, TimeSpan.FromMinutes(2), message);
         }
         catch (TimeoutException ex)
         {

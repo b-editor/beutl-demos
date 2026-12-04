@@ -1,6 +1,7 @@
-﻿using System.Net;
+﻿using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
+using System.Net;
 using System.Text.Json.Nodes;
-using System.Threading.Channels;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -12,7 +13,7 @@ namespace Beutl.HeadlessUITests.Demos;
 // the tools that Claude Code then calls are Beutl's own, through the agent tab's MCP server. Nothing leaves this machine.
 internal sealed class DemoAgentEndpoint : IAsyncDisposable
 {
-    private readonly Channel<DemoModelReply> _requests = Channel.CreateUnbounded<DemoModelReply>();
+    private readonly ConcurrentQueue<DemoModelReply> _requests = new();
     private readonly WebApplication _app;
 
     private DemoAgentEndpoint(WebApplication app) => _app = app;
@@ -32,8 +33,7 @@ internal sealed class DemoAgentEndpoint : IAsyncDisposable
         return endpoint;
     }
 
-    // Resolves once the agent asks the model what to do next, which it does only after its last tool has returned.
-    public ValueTask<DemoModelReply> NextRequestAsync() => _requests.Reader.ReadAsync();
+    public bool TryTakeRequest([NotNullWhen(true)] out DemoModelReply? request) => _requests.TryDequeue(out request);
 
     private async Task AnswerAsync(HttpContext context)
     {
@@ -46,7 +46,7 @@ internal sealed class DemoAgentEndpoint : IAsyncDisposable
             await reply.EndTurnAsync();
             return;
         }
-        _requests.Writer.TryWrite(reply);
+        _requests.Enqueue(reply);
         await reply.Completed.WaitAsync(context.RequestAborted);
     }
 

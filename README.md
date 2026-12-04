@@ -116,9 +116,9 @@ process, the installed Claude Code, Beutl's MCP server and the live editor.
 
 It needs the above, and:
 
-- Claude Code 2.1.332 or later as `claude` on `PATH`. It starts with an empty environment
-  and a throwaway home directory, so it uses no login or API key and the recording shows
-  neither an account nor a user name.
+- Claude Code 2.1.332 or later from its native installer, as `claude` on `PATH`. It starts
+  with an empty environment and a throwaway home directory, so it uses no login or API key
+  and the recording shows neither an account nor a user name.
 - pnpm, or Node.js with `npx`, to build the agent tab's bridge to Claude Code.
 
 The project is made as the Create New Project dialog makes it, with the built-in **Agent**
@@ -128,11 +128,12 @@ which is just as high as the teaser's fourteen rows. `NarrowPropertyList` does t
 the list beside the graph, so that the graph's toolbar stays on one line.
 The project list shows the project's path, so the recording makes it in
 `/Users/Shared/Beutl`. It deletes that folder before and after, and stops if one is there
-that it did not make.
+that it did not make or that another recording is using.
 
 `--stills` replays the whole workflow but only saves its checkpoints, before the camera,
 badge and captions are drawn. A full run ends with `captures/agent-.../agent-demo.mp4`,
-1920×1080 at 30 fps. The UI's animations run on the recording's clock, so they play at
+1920×1080 at 30 fps, and `agent-demo-poster.png` for a web player, whose controls would
+cover a caption. The UI's animations run on the recording's clock, so they play at
 the app's own speed however long a frame takes to capture.
 
 ## Update beutl-web
