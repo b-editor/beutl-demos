@@ -14,6 +14,7 @@ using Beutl.Editor.Components.LibraryThumbnails;
 using Beutl.Editor.Components.LibraryTab.Views;
 using Beutl.Editor.Components.LibraryTab.Views.LibraryViews;
 using Avalonia.VisualTree;
+using Beutl.Editor.Components.GraphEditorTab;
 using Beutl.Editor.Components.GraphEditorTab.ViewModels;
 using Beutl.Editor.Components.GraphEditorTab.Views;
 using Beutl.Editor.Components.TimelineTab.ViewModels;
@@ -756,10 +757,11 @@ internal sealed class DemoEditor
         Assert.That(keys.Length, Is.GreaterThanOrEqualTo(3));
         // The playhead overlays the ending diamond. Focus the hold key, then use the native Select All shortcut.
         await ClickAsync(keys[1], recorder, new Point(0, 0));
-        RawInputModifiers command = KeyGestureHelper.GetCommandModifier() == KeyModifiers.Meta
-            ? RawInputModifiers.Meta : RawInputModifiers.Control;
-        Window.KeyPressQwerty(PhysicalKey.A, command);
-        Window.KeyReleaseQwerty(PhysicalKey.A, command);
+        // The keymap decides this shortcut since Beutl 2.0.0-preview.17: Command on macOS, where Headless reports Control.
+        KeyGesture selectAll = GetCommandGestureExtension.GetKeyGesture(typeof(GraphEditorTabExtension), "graphEditor.selectAll")
+            ?? throw new InvalidOperationException("The graph editor's Select All has no shortcut.");
+        Window.KeyPress(selectAll.Key, (RawInputModifiers)selectAll.KeyModifiers, PhysicalKey.None, null);
+        Window.KeyRelease(selectAll.Key, (RawInputModifiers)selectAll.KeyModifiers, PhysicalKey.None, null);
         HeadlessTestHelpers.Settle();
         Assert.That(keys.All(k => ((GraphEditorKeyFrameViewModel)k.DataContext!).IsSelected.Value), Is.True);
         await recorder.HoldAsync(0.2);
