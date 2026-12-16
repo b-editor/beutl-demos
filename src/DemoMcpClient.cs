@@ -43,8 +43,9 @@ internal sealed class DemoMcpClient(IHost host, McpClient client, Stream[] strea
             .AddSingleton<IProjectSessionGateway>(services => services.GetRequiredService<EditorProjectSessionGateway>())
             .AddSingleton<CompositionPlanStore>()
             .AddScoped<AgentSessionManager>()
-            .AddScoped<IOutputOperationLeaseProvider>(services =>
-                new AgentOutputOperationLeaseProvider(TestShell.Editor, services.GetRequiredService<AgentSessionManager>()))
+            .AddScoped(services => new AgentOutputHost(TestShell.Editor, services.GetRequiredService<AgentSessionManager>()))
+            .AddScoped<IOutputOperationLeaseProvider>(services => services.GetRequiredService<AgentOutputHost>())
+            .AddScoped<Beutl.AgentToolkit.Rendering.IExportObserver>(services => services.GetRequiredService<AgentOutputHost>())
             .AddAgentToolkitRendering();
         builder.Services.AddMcpServer()
             .WithStreamServerTransport(streams[1], streams[2])
