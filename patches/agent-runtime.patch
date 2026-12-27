@@ -1,8 +1,8 @@
 diff --git a/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj b/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
 --- a/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
 +++ b/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj
-@@ -86,4 +86,18 @@
-           SkipUnchangedFiles="true" />
+@@ -89,4 +89,18 @@
+           UseHardlinksIfPossible="$(BeutlLinkOutputs)" />
    </Target>
  
 +  <!-- The agent demo runs the agent tab's own worker and MCP server, as the app does. -->
@@ -33,6 +33,6 @@ diff --git a/tests/Beutl.HeadlessUITests/TestAppBuilder.cs b/tests/Beutl.Headles
 +            {
 +                UseRegionDirtyRectClipping = Environment.GetEnvironmentVariable("BEUTL_DEMO_DIRTY_REGIONS") == "1"
 +            })
-             .With(UiFonts.CreateFontManagerOptions(System.Globalization.CultureInfo.CurrentUICulture))
+             .UseUiFonts(System.Globalization.CultureInfo.CurrentUICulture)
              .With<IStorageProviderFactory>(new TestStorageProviderFactory())
              .UseHeadless(HeadlessOptions);

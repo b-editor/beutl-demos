@@ -184,7 +184,7 @@ internal sealed class DemoEditor
 
     public async Task FramePropertyAsync(Guid owner, string name, HeadlessVideoRecorder recorder)
     {
-        Control control = PropertyMenu(owner, name);
+        Control control = PropertyField(owner, name);
         await RevealInspectorControlAsync(control, recorder);
         await FrameControlAsync(control, recorder);
     }
@@ -327,9 +327,10 @@ internal sealed class DemoEditor
 
     private async Task RevealInspectorControlAsync(Control target, HeadlessVideoRecorder recorder)
     {
-        var inspector = target.GetVisualAncestors().OfType<ElementPropertyTabView>().FirstOrDefault();
-        if (inspector == null) return;
-        ScrollViewer scroll = inspector.FindControl<ScrollViewer>("scrollViewer")!;
+        // The panel of the element's settings and the list of all its properties scroll on their own.
+        ScrollViewer? scroll = target.GetVisualAncestors().OfType<ScrollViewer>()
+            .FirstOrDefault(v => v.Name is "fieldsScrollViewer" or "scrollViewer");
+        if (scroll == null) return;
         Point origin = scroll.TranslatePoint(default, Window)!.Value;
         bool moved = false;
         for (int attempt = 0; attempt < 4; attempt++)
@@ -338,6 +339,9 @@ internal sealed class DemoEditor
             double y = target.TranslatePoint(new Point(0, target.Bounds.Height / 2), Window)!.Value.Y;
             double top = origin.Y + 24, bottom = origin.Y + scroll.Bounds.Height - 24;
             if (y >= top && y <= bottom) return;
+            // The first and the last field cannot come further in than where the scroll ends.
+            double rest = y < top ? scroll.Offset.Y : scroll.Extent.Height - scroll.Viewport.Height - scroll.Offset.Y;
+            if (rest < 0.5 && y > origin.Y && y < origin.Y + scroll.Bounds.Height) return;
             if (!moved)
             {
                 await MoveToAsync(origin + new Avalonia.Vector(scroll.Bounds.Width * 0.72, scroll.Bounds.Height * 0.55), recorder);
@@ -414,7 +418,8 @@ internal sealed class DemoEditor
         HeadlessTestHelpers.Settle();
     }
 
-    public async Task ClickAsync(Control target, HeadlessVideoRecorder recorder, Point? position = null)
+    public async Task ClickAsync(Control target, HeadlessVideoRecorder recorder, Point? position = null,
+        MouseButton button = MouseButton.Left)
     {
         await PointAtAsync(target, recorder, position);
         await recorder.HoldAsync(PressDelay);
@@ -423,26 +428,25 @@ internal sealed class DemoEditor
             ?? throw new InvalidOperationException("The click target detached while moving the pointer.");
         MovePointer(hit);
         Window.MouseMove(hit);
-        Window.MouseDown(_pointer, MouseButton.Left);
+        Window.MouseDown(_pointer, button);
         // Long enough to see the control pressed.
         await recorder.HoldAsync(PressDelay / 3);
-        Window.MouseUp(_pointer, MouseButton.Left);
+        Window.MouseUp(_pointer, button);
         HeadlessTestHelpers.Settle();
         await recorder.TransitionAsync(0.35);
     }
 
     public async Task AddClippingAsync(Guid owner, HeadlessVideoRecorder recorder)
     {
-        FilterEffectEditor view = Window.GetVisualDescendants().OfType<FilterEffectEditor>()
+        ObjectListSection view = Window.GetVisualDescendants().OfType<ObjectListSection>()
             .Single(v => v.IsEffectivelyVisible && v.DataContext is FilterEffectEditorViewModel vm
                 && vm.PropertyAdapter.GetEngineProperty() is { } property && property.GetOwnerObject()?.Id.Value == owner);
         var filter = (FilterEffectEditorViewModel)view.DataContext!;
-        ToggleButton toggle = view.FindControl<ToggleButton>("expandToggle")!;
-        // An unset filter has nothing to open: + puts the first effect into a new group.
-        if (filter.Value.Value != null && toggle.IsChecked != true) await ClickAsync(toggle, recorder);
-        Button add = toggle.GetVisualDescendants().OfType<Button>().Single(b => b is not ToggleButton && b.IsEffectivelyVisible);
-        await ClickAsync(add, recorder);
+        // An unset filter has no rows yet: + puts the first effect into a new group.
+        await ClickAsync(view.FindControl<Button>("addButton")!, recorder);
         LibraryItemPickerFlyoutPresenter picker = Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>().Single();
+        // The picker opens below the panel's middle, so follow it down to its tiles and buttons.
+        _cameraTarget = CenterOf(picker);
         // Effects open as thumbnail tiles by default since Beutl 2.0.0-preview.12; use whichever view the picker shows.
         var list = picker.GetVisualDescendants().OfType<ListBox>()
             .Single(v => v.Name is "PART_ListBox" or "PART_TileListBox" && v.IsEffectivelyVisible);
@@ -497,12 +501,14 @@ internal sealed class DemoEditor
         await ClickAsync(accept, recorder);
         HeadlessTestHelpers.Settle();
         Assert.That(filter.Value.Value, Is.InstanceOf<FilterEffectGroup>(), "+ must add Clipping inside an effect group.");
-        FilterEffectListItemEditor child = view.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
+        ObjectRow child = view.GetVisualDescendants().OfType<ObjectRow>()
             .Single(v => v.DataContext is FilterEffectEditorViewModel { Value.Value: Clipping });
         var model = (FilterEffectEditorViewModel)child.DataContext!;
-        if (!model.IsExpanded.Value) await ClickAsync(child.FindControl<ToggleButton>("reorderHandle")!, recorder);
-        if (!model.IsExpanded.Value) throw new InvalidOperationException("The clipping inspector did not expand.");
-        await PointAtAsync(child.FindControl<ToggleButton>("reorderHandle")!, recorder);
+        ToggleButton heading = child.FindControl<ToggleButton>("reorderHandle")!;
+        _cameraTarget = CenterOf(heading);
+        if (!model.IsExpanded.Value) await ClickAsync(heading, recorder);
+        if (!model.IsExpanded.Value) throw new InvalidOperationException("The clipping row did not open.");
+        await PointAtAsync(heading, recorder);
         await recorder.HoldAsync(0.9);
     }
 
@@ -521,15 +527,19 @@ internal sealed class DemoEditor
     {
         PropertyEditorMenu menu = PropertyMenu(owner, name);
         var vm = (PropertyEditorViewModel)menu.DataContext!;
-        Button button = menu.GetVisualDescendants().OfType<Button>().Single();
         if (!vm.HasAnimation.Value)
         {
-            var flyout = (FluentAvalonia.UI.Controls.FAMenuFlyout)button.ContextFlyout!;
+            // The field's diamond adds the first key at the playhead, then the field's menu opens the graph.
+            Button diamond = menu.FindControl<Button>("menuButton")!;
+            await ClickAsync(diamond, recorder);
+            Assert.That(vm.HasAnimation.Value, Is.True, "The diamond must start the animation.");
+            await recorder.HoldAsync(0.4);
+            var flyout = (FluentAvalonia.UI.Controls.FAMenuFlyout)diamond.ContextFlyout!;
             flyout.Popup.ShouldUseOverlayLayer = true;
-            await ClickAsync(button, recorder);
-            await recorder.HoldAsync(1.1);
+            await ClickAsync(diamond, recorder, button: MouseButton.Right);
+            await recorder.HoldAsync(0.8);
             var edit = flyout.Items.OfType<FluentAvalonia.UI.Controls.FAMenuFlyoutItem>()
-                .Single(item => item.Text == Beutl.Language.Strings.EditAnimation);
+                .Single(item => item.IsVisible && item.Text == Beutl.Language.Strings.EditAnimation);
             await PointAtAsync(edit, recorder);
             await recorder.CheckpointAsync(name + "-animation-menu");
             await ClickAsync(edit, recorder);
@@ -566,10 +576,22 @@ internal sealed class DemoEditor
 
     public PropertyEditorMenu PropertyMenu(Guid owner, string name) => PropertyRow(owner, name).Menu;
 
+    public PropertyEditor PropertyField(Guid owner, string name)
+        => PropertyMenu(owner, name).GetVisualAncestors().OfType<PropertyEditor>().First();
+
+    private bool ShowsFieldOf(Guid owner) => Window.GetVisualDescendants().OfType<PropertyEditorMenu>()
+        .Any(v => IsShown(v) && v.DataContext is PropertyEditorViewModel vm
+            && vm.EditedProperties.Any(p => p.GetEngineProperty()?.GetOwnerObject()?.Id.Value == owner));
+
+    // A field hides its menu's button while that has nothing to say, so ask the field.
+    private static bool IsShown(PropertyEditorMenu menu)
+        => menu.GetVisualAncestors().OfType<PropertyEditor>().FirstOrDefault() is { } field
+            ? field.IsEffectivelyVisible && field.Bounds.Height > 0 : menu.IsEffectivelyVisible;
+
     // Properties can share one row, such as X and Y; Component is the property's place in its row.
     private (PropertyEditorMenu Menu, int Component) PropertyRow(Guid owner, string name) => Window.GetVisualDescendants()
         .OfType<PropertyEditorMenu>()
-        .Where(v => v.IsEffectivelyVisible)
+        .Where(IsShown)
         .Select(v => (Menu: v, Component: v.DataContext is PropertyEditorViewModel vm
             ? vm.EditedProperties.ToList().FindIndex(p => p.GetEngineProperty() is { } property
                 && property.Name == name && property.GetOwnerObject()?.Id.Value == owner)
@@ -578,8 +600,7 @@ internal sealed class DemoEditor
 
     public async Task TypePropertyAsync(Guid owner, string name, string value, HeadlessVideoRecorder recorder)
     {
-        PropertyEditorMenu menu = PropertyMenu(owner, name);
-        PropertyEditor field = menu.GetVisualAncestors().OfType<PropertyEditor>().First();
+        PropertyEditor field = PropertyField(owner, name);
         TextBox input = field.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "PART_InnerTextBox");
         await ClickAsync(input, recorder);
         input.SelectAll();
@@ -603,6 +624,7 @@ internal sealed class DemoEditor
     {
         (PropertyEditorMenu menu, int component) = PropertyRow(owner, name);
         TextBlock header;
+        ValueSliderField? box = null;
         Func<float> value;
         float smallChange;
         if (((PropertyEditorViewModel)menu.DataContext!).EditedProperties.Count > 1)
@@ -618,15 +640,29 @@ internal sealed class DemoEditor
         {
             var field = menu.GetVisualAncestors().OfType<NumberEditor<float>>().First();
             header = field.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "PART_HeaderTextBlock");
+            // In the panel the whole field takes the drag, its name included.
+            box = field.GetVisualDescendants().OfType<ValueSliderField>().SingleOrDefault(v => v.IsEffectivelyVisible);
             value = () => field.Value;
             smallChange = field.SmallChange;
         }
         await RevealInspectorControlAsync(header, recorder);
-        await PointAtAsync(header, recorder, PressablePoint(header));
+        Control target = (Control?)box ?? header;
+        Point press = box == null ? PressablePoint(header)
+            : header.TranslatePoint(new Point(header.Bounds.Width / 2, header.Bounds.Height / 2), box)!.Value;
+        await PointAtAsync(target, recorder, press);
         await recorder.HoldAsync(0.5);
+        // The app holds the pointer still during such a drag, so it never brings up the tips of what this one passes over.
+        ToolTip.SetServiceEnabled(Window, false);
         Window.MouseDown(_pointer, MouseButton.Left);
         try
         {
+            if (box != null)
+            {
+                // A press on a field edits its text until it has travelled a few pixels, which do not change the value.
+                MovePointer(_pointer + new Avalonia.Vector(adjustments[0].Value < value() ? -4 : 4, 0));
+                Window.MouseMove(_pointer, RawInputModifiers.LeftMouseButton);
+                await recorder.FrameAsync();
+            }
             for (int index = 0; index < adjustments.Length; index++)
             {
                 DemoAdjustment adjustment = adjustments[index];
@@ -660,6 +696,7 @@ internal sealed class DemoEditor
         }
         HeadlessTestHelpers.Settle();
         await recorder.HoldAsync(0.8);
+        ToolTip.SetServiceEnabled(Window, true);
     }
 
     // The text box beside a vector value's label covers the label's right half, so take the point nearest the
@@ -876,27 +913,13 @@ internal sealed class DemoEditor
 
     public async Task ShowTransformAsync(Guid owner, HeadlessVideoRecorder recorder)
     {
-        TransformEditorViewModel transform = Window.GetVisualDescendants().OfType<TransformEditor>()
-            .Where(v => v.IsEffectivelyVisible).Select(v => v.DataContext).OfType<TransformEditorViewModel>()
-            .Single(t => t.Value.Value is Beutl.Graphics.Transformation.TransformGroup);
-        await ExpandAsync(transform);
-        TransformEditorViewModel translation = transform.Group.Value!.Items.Select(i => i.Context)
-            .OfType<TransformEditorViewModel>().Single(t => t.Value.Value?.Id.Value == owner);
-        await ExpandAsync(translation);
+        // The panel shows the position, scale and rotation as fields. A transform stacked on these has a row that opens.
+        if (ShowsFieldOf(owner)) return;
+        ObjectRow row = Window.GetVisualDescendants().OfType<ObjectRow>()
+            .Single(v => v.IsEffectivelyVisible && v.DataContext is TransformEditorViewModel model && model.Value.Value?.Id.Value == owner);
+        await ClickAsync(row.FindControl<ToggleButton>("reorderHandle")!, recorder);
         HeadlessTestHelpers.Render(2);
-
-        Control View(TransformEditorViewModel model) => Window.GetVisualDescendants()
-            .OfType<Control>().Single(v => v is TransformEditor or TransformListItemEditor && v.DataContext == model);
-
-        async Task ExpandAsync(TransformEditorViewModel model)
-        {
-            if (model.IsExpanded.Value) return;
-            Control view = View(model);
-            ToggleButton toggle = view.FindControl<ToggleButton>(view is TransformListItemEditor ? "reorderHandle" : "expandToggle")
-                ?? throw new InvalidOperationException("The transform expander is missing.");
-            await ClickAsync(toggle, recorder);
-            if (!model.IsExpanded.Value) throw new InvalidOperationException("Clicking the transform expander did not open it.");
-        }
+        if (!ShowsFieldOf(owner)) throw new InvalidOperationException("Clicking the transform's row did not open it.");
     }
 
     public async Task ShowTimelineAsync(HeadlessVideoRecorder recorder)
