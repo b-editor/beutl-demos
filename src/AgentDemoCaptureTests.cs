@@ -21,6 +21,7 @@ using Beutl.ProjectSystem;
 using Beutl.Testing.Headless;
 using Beutl.ViewModels;
 using Beutl.ViewModels.Dialogs;
+using Beutl.Views;
 using Dock.Model.Controls;
 using Dock.Model.Core;
 using FluentAvalonia.Styling;
@@ -132,6 +133,8 @@ public sealed class AgentDemoCaptureTests
         finally
         {
             configuration.EditorConfig.EnablePointerLockInProperty.Value = pointerLock;
+            // The app's view follows view models that outlive this window, so let go of them first.
+            if (ui?.Window.Content is MainView shell) shell.DataContext = null;
             ui?.Window.Close();
             await TestReset.ResetShellAsync();
             Directory.Delete(ProjectsFolder, true);
@@ -162,6 +165,8 @@ public sealed class AgentDemoCaptureTests
         var dialog = new CreateNewProjectViewModel(TestShell.Project, TestShell.MainViewModel.VersionControl, TestShell.Configuration, location);
         dialog.Name.Value = name;
         dialog.SelectedLayout.Value = dialog.LayoutOptions.Single(option => option.BuiltIn == BuiltInDockLayout.Agent);
+        // The dialog looks at the location in the background, and its button waits for that.
+        await HeadlessTestHelpers.WaitUntilAsync(() => dialog.CanCreate.Value, TimeSpan.FromSeconds(30), "The project's location was not accepted.");
         await dialog.Create.ExecuteAsync();
         Scene scene = TestShell.Project.CurrentProject.Value!.Items.OfType<Scene>().Single();
         TestShell.Editor.ActivateTabItem(scene);
@@ -201,7 +206,7 @@ public sealed class AgentDemoCaptureTests
     // The graph editor only opens during the recording, with its list of properties as wide as in a wide dock. Narrower, as a
     // person would drag it here, the list leaves the graph's toolbar on one line.
     private static IDisposable NarrowPropertyList() => Control.LoadedEvent.AddClassHandler<GraphEditorTabView>(
-        (view, _) => ((Grid)view.Content!).ColumnDefinitions[0].Width = new GridLength(200));
+        (view, _) => ((Grid)view.Content!).ColumnDefinitions[0].Width = new GridLength(176));
 
     private static async Task RenderFinaleAsync(EditViewModel editor, string path)
     {
