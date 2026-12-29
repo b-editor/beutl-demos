@@ -1,0 +1,30 @@
+{
+  "films": {
+    "launch": {"work": "launch", "start": 6.2, "size": [1440, 810], "webm": 34, "mp4": 24},
+    "silk": {"work": "silk", "above": "silk-original", "skipFrames": 1, "size": [1600, 900], "webm": 36, "mp4": 26, "poster": {"at": 0, "quality": 76}},
+    "lyric": {"work": "lyric", "size": [1600, 900], "webm": 35, "mp4": 24, "poster": {"at": 5.87, "quality": 76}},
+    "shadows": {"work": "shadows", "size": [1600, 900], "webm": 46, "mp4": 28, "poster": {"at": 7, "quality": 76}},
+    "watch": {"work": "watch", "size": [1600, 900], "webm": 42, "mp4": 28, "poster": {"at": 1, "quality": 74}},
+    "tokyo": {"work": "tokyo", "size": [1600, 900], "webm": 46, "mp4": 28, "poster": {"at": 2.9, "quality": 74}},
+    "print": {"work": "print", "below": "print-nodes", "size": [1440, 810], "webm": 52, "mp4": 32, "poster": {"at": 1, "quality": 58}},
+    "agent": {"work": "agent", "size": [1440, 810], "webm": 30, "mp4": 21, "poster": {"at": 16.4, "quality": 80}},
+    "light": {"work": "light", "size": [1280, 720], "crop": [1152, 720], "everyFrame": true, "mp4": 31, "poster": {"at": 0.75, "quality": 82}},
+    "reel": {"work": "reel", "size": [1600, 900], "webm": 45, "mp4": 28, "sound": "reel.wav", "poster": {"at": 0, "quality": 58}}
+  },
+  "renders": {
+    "agent": {"kind": "agent"},
+    "print-nodes": {"kind": "nodes"},
+    "silk": {"renderScale": 2},
+    "light": {"renderScale": 2},
+    "reel": {"after": ["silk", "watch", "tokyo-cropped", "lyric-cropped", "shadows-cropped", "shadows", "blossom-cropped", "launch-cropped"]}
+  },
+  "stills": {
+    "layer-sky": {"work": "launch", "at": 9.2, "only": ["打ち上げ（空）"], "size": [1440, 810], "quality": 82},
+    "layer-lettering": {"work": "launch", "at": 9.2, "only": ["題字", "月", "へ"], "size": [1440, 810], "quality": 82},
+    "layer-smoke": {"work": "launch", "at": 9.2, "only": ["打ち上げ（手前の煙）"], "size": [1440, 810], "quality": 82},
+    "layer-tower": {"work": "launch", "at": 9.2, "only": ["塔の形（マット）", "打ち上げ（手前の塔）"], "size": [1440, 810], "quality": 82},
+    "flowers": {"work": "blossom", "at": 5.6, "size": [1600, 900], "quality": 82},
+    "ui/audio": {"work": "reel", "at": 10.2, "size": [1460, 822], "quality": 82},
+    "ui/shadows": {"work": "shadows", "at": 9, "size": [1460, 822], "quality": 82}
+  }
+}

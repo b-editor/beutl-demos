@@ -1,0 +1,100 @@
+{
+  "Start": 1764000000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1411200000,
+  "ZIndex": 3,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "378f4e70-0879-826a-f917-3236acd79152",
+  "Name": "影 4",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "2fa9fe84-cf66-3291-7c5f-3c7607a6efac",
+      "Name": "影 4",
+      "Start": 1764000000,
+      "Duration": 1411200000,
+      "ZIndex": 3,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 3892560024,
+      "Speed": 100,
+      "Source": "../../../media/footage/51756-2160.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "7672f81a-55a6-55e5-cb00-a20a5cd76c4b",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "b84b936d-ac47-d725-26ac-478c37d12259",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Scale": 51.5,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "9783d0ce-767b-8614-6375-daa4e17d0971",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "a21f9068-f526-3a35-5e16-5f1a764c7adb",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// A dancer against one red wall: whatever is not red is printed in a single ink.\nuniform shader src;\nuniform float2 iResolution;\nfloat hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }\nhalf4 main(float2 p) {\n  float u = iResolution.x / 3840.0 * 1.6;\n  float r = (src.eval(p).r * 2.0 + src.eval(p + float2(u, 0)).r + src.eval(p - float2(u, 0)).r + src.eval(p + float2(0, u)).r + src.eval(p - float2(0, u)).r) / 6.0;\n  float a = 1.0 - smoothstep(0.03, 0.62, r);\n  // the ink does not take everywhere: small dry specks, as on a stencil print\n  float2 q = p / iResolution.x * 2200.0;\n  float dry = step(0.965, hash(floor(q * 0.9) + 66.0)) * step(0.35, hash(floor(q * 0.06) + 66.0));\n  a *= 1.0 - 0.26 * dry;\n  return half4(half3(float3(1.00000, 0.62396, 0.00000)) * a, a);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "bf5efa42-5554-b312-919d-30ed2e19ed43",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Left": 12,
+            "Top": 12,
+            "Right": 12,
+            "Bottom": 28,
+            "AutoCenter": false,
+            "AutoClip": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Clipping"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

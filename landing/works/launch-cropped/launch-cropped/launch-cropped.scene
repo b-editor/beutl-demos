@@ -1,0 +1,24 @@
+{
+  "FrameSize": "1920, 1080",
+  "FrameRate": "30",
+  "SampleRate": 48000,
+  "ChannelLayout": 1,
+  "Bpm": 120,
+  "BeatSubdivisions": 4,
+  "BeatOffset": 0,
+  "Start": 0,
+  "Duration": 8008560000,
+  "MasterVolume": 100,
+  "Layers": [],
+  "Id": "1d999c43-7c02-465b-b96f-fec256ac5276",
+  "Name": "launch-cropped",
+  "Width": 1920,
+  "Height": 1080,
+  "Groups": [],
+  "Markers": [],
+  "Elements": {
+    "Include": "**/*.belm"
+  },
+  "$type": "[Beutl.ProjectSystem]:Scene",
+  "minAppVersion": "2.0.0-preview.22"
+}

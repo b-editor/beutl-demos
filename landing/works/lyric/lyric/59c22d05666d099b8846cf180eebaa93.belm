@@ -1,0 +1,146 @@
+{
+  "Start": 3175200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1481760000,
+  "ZIndex": 6,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "59c22d05-666d-099b-8846-cf180eebaa93",
+  "Name": "影になれ 煙の濃さ（マット）",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "7c6505d0-c502-fb13-79f2-1f7f6311d7e1",
+      "Name": "影になれ 煙の濃さ（マット）",
+      "Start": 3175200000,
+      "Duration": 1481760000,
+      "ZIndex": 6,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 9490320000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33899.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "d7349176-72ab-bc6c-4787-60f241b2d4e8",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "1d6528c9-adbe-e466-ca35-6648ac73ec84",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "6f9e4c62-84ed-c1b2-3c88-6ab32f1c785b",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 112,
+                    "KeyTime": 0,
+                    "Id": "5193e2ad-f570-cb13-3038-c168c2c042cc",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 100,
+                    "KeyTime": 1481760000,
+                    "Id": "3c6894c3-4a52-0b16-820c-6657fb8ad8c0",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "e791c642-88f5-0206-1946-9fe95e97f7a6",
+            "Name": "",
+            "Animations": {
+              "Y": {
+                "UseGlobalClock": false,
+                "Id": "bb51fb9b-fcf4-3c6c-ca42-564d2b89b826",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 30,
+                    "KeyTime": 0,
+                    "Id": "f6ac6d24-8c8b-a105-b2d5-52f55f54266b",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 1481760000,
+                    "Id": "31507181-0ac5-7cf0-92c6-babfec90e17b",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "X": -10,
+            "Y": 0,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "1372dff7-30e6-1d91-c1e5-6d2820b092bf",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "ef6d9db2-f247-c020-bfd4-2f0dac868804",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// How much smoke there is to catch the light: bright where it hangs, black where the dancer and the shadows are.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb) * 0.4;\n  for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; c += float3(src.eval(at + float2(cos(a), sin(a)) * 2.0 * u).rgb) * 0.1; }\n  float v = pow(max(max(c.r, c.b), 0.0), 0.4545);\n  float d = smoothstep(0.15, 0.40, v);\n  return half4(half3(d * mix(0.72, 1.0, v)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

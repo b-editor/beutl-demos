@@ -1,0 +1,127 @@
+{
+  "Start": 3880800000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1834560000,
+  "ZIndex": 4,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 0,
+  "MatteSourceZIndex": 1,
+  "MatteMode": 1,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "17259bb6-f5cb-1fd6-c2b6-c49e987cb4dd",
+  "Name": "字の中の街",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "60ef1af4-9b0d-9573-a702-93c87ac8b01c",
+      "Name": "字の中の街",
+      "Start": 3880800000,
+      "Duration": 1834560000,
+      "ZIndex": 4,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 705600000,
+      "Speed": 220,
+      "Source": "../../../media/footage/4455.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "02783375-db5b-89d4-469d-af1438aa2e99",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "7c2a68f8-7df0-5454-5e7b-a110ebb3dc7d",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "5b88a94e-8b1c-b0fb-d281-da7e5b48de29",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 128,
+                    "KeyTime": 0,
+                    "Id": "2bc90490-5cc3-258b-a29b-de37062a3342",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 112,
+                    "KeyTime": 1834560000,
+                    "Id": "58fb477f-273d-4f47-06a2-9d5619e928c3",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "6caf73f5-791b-edc4-02a1-cfe018fd8da0",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "04063c31-63f4-2688-86ee-30a3eea53a98",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Temperature": 2,
+            "Tint": 0,
+            "Exposure": 0.85,
+            "Contrast": 30,
+            "ContrastPivot": 0.3,
+            "Saturation": 22,
+            "Vibrance": 0,
+            "Hue": 0,
+            "LowRange": 40,
+            "HighRange": 60,
+            "Shadows": "0, 0, 0",
+            "Midtones": "0, 0, 0",
+            "Highlights": "0, 0, 0",
+            "Lift": "0, 0, 0",
+            "Gamma": "1, 1, 1",
+            "Gain": "1, 1, 1",
+            "Offset": "0, 0, 0",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:ColorGrading"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

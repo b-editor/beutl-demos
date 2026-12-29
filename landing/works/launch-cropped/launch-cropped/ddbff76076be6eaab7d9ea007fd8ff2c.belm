@@ -1,0 +1,101 @@
+{
+  "Start": 4339440000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 3669120000,
+  "ZIndex": 1,
+  "AccentColor": "#ffa062d7",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "ddbff760-76be-6eaa-b7d9-ea007fd8ff2c",
+  "Name": "題字",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "598deabd-e3ee-f449-7338-c231fe47bc44",
+      "Name": "題字",
+      "Start": 4339440000,
+      "Duration": 3669120000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Count": 2,
+      "Clear": false,
+      "$type": "[Beutl.ProjectSystem]:PortalObject"
+    },
+    {
+      "IsEnabled": true,
+      "Id": "2a59a88a-9c8a-3785-3df7-0d8a9aee2ea6",
+      "Name": "題字",
+      "Start": 4339440000,
+      "Duration": 3669120000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Children": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "98356267-d30a-458b-bfa9-f4f6da9acc8e",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "d6d47141-b396-852b-ce43-0e9c1cf46d92",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "7371d8f8-514e-0180-5c95-56eeef2867d4",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:LayerEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "599d0233-15d9-2992-1c6c-b7eeeb516927",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// The title hangs in the sky and is lit by the engines below it.\nuniform shader src;\nuniform float time;\nuniform float2 iResolution;\n\nhalf4 main(float2 at) {\n  half4 c = src.eval(at);\n  if (c.a < 0.002) return half4(0);\n  float2 p = at / iResolution;\n  float burn = smoothstep(0.15, 1.5, time);\n  float rise = smoothstep(0.9, 4.6, time);\n  float2 fire = float2(0.4985, mix(0.80, 0.02, rise * rise));\n  float d = length((p - fire) * float2(1.0, 0.62));\n  float flicker = 0.93 + 0.07 * sin(time * 31.0) * sin(time * 17.3 + 1.0);\n  float3 dusk = float3(0.150, 0.215, 0.300);\n  float3 warm = float3(1.00, 0.60, 0.33);\n  float3 lit = dusk * mix(1.30, 0.62, burn) + warm * burn * flicker * 1.25 / (1.0 + 15.0 * d * d);\n  lit += float3(1.0, 0.86, 0.70) * burn * 0.40;\n  return half4(half3(lit), 1.0) * c.a;\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "4d212bb8-4f60-c22b-bda8-7062a960da39",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Amount": 10,
+            "Size": 1.5,
+            "Softness": 40,
+            "Color": 0,
+            "Seed": 0,
+            "Animate": true,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilmGrain"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:DrawableGroup"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,113 @@
+{
+  "Start": 6195168000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1566432000,
+  "ZIndex": 4,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "f382f5aa-aaf7-02e4-07d2-8ff71b4983e4",
+  "Name": "むすびの言葉",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "0ba0c55a-dc7c-95fa-635f-fc6f32b25b3f",
+      "Name": "むすびの言葉",
+      "Start": 6195168000,
+      "Duration": 1566432000,
+      "ZIndex": 4,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "074bbf7c-7e54-f222-461c-c6dbf4b81833",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "ff450ea5-488d-8ec2-a96f-95286c6e3442",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 564480000,
+              "Id": "b0d36839-82ba-13a0-3f90-4656df6750fe",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Size": 76,
+      "FontFamily": "Zen Old Mincho",
+      "FontStyle": 0,
+      "FontWeight": 400,
+      "Spacing": 0,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "一週間早い春。",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "393f12f1-1783-96e7-8bf8-a33684af5100",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#fffff4f2",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "0011a334-74c3-1596-5178-45880c368ac0",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "8c050c95-3618-8119-e765-88c4783581dd",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 0,
+            "Y": 360,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "7cd48deb-4b00-454e-b235-ad9642ae71df",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

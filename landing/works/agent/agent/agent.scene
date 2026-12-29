@@ -1,0 +1,24 @@
+{
+  "FrameSize": "1920, 1080",
+  "FrameRate": "30",
+  "SampleRate": 48000,
+  "ChannelLayout": 1,
+  "Bpm": 120,
+  "BeatSubdivisions": 4,
+  "BeatOffset": 0,
+  "Start": 0,
+  "Duration": 7056000000,
+  "MasterVolume": 100,
+  "Layers": [],
+  "Id": "7f0e2c1a-5b3d-4b8e-9c64-3a9d8e5b7c21",
+  "Name": "agent",
+  "Width": 1920,
+  "Height": 1080,
+  "Groups": [],
+  "Markers": [],
+  "Elements": {
+    "Include": "**/*.belm"
+  },
+  "$type": "[Beutl.ProjectSystem]:Scene",
+  "minAppVersion": "2.0.0-preview.22"
+}

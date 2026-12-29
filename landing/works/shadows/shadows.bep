@@ -1,0 +1,11 @@
+{
+  "Id": "6ebade4c-e171-4c2b-9d14-6c58db3e7644",
+  "Name": "",
+  "items": [
+    "shadows/shadows.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

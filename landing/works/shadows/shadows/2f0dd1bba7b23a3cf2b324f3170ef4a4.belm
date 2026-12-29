@@ -1,0 +1,216 @@
+{
+  "Start": 5292000000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 2469600000,
+  "ZIndex": 6,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "2f0dd1bb-a7b2-3a3c-f2b3-24f3170ef4a4",
+  "Name": "影 10",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "80d54485-f7da-00ad-321a-4046911feafa",
+      "Name": "影 10",
+      "Start": 5292000000,
+      "Duration": 2469600000,
+      "ZIndex": 6,
+      "Animations": {
+        "Speed": {
+          "UseGlobalClock": false,
+          "Id": "12605016-c3e8-7f5e-d020-da023b56826a",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 100,
+              "KeyTime": 0,
+              "Id": "a2ce3391-00a3-dd84-b236-2eb3e1fb8dcd",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 1411200000,
+              "Id": "5198a033-dd87-003b-0e46-5a0c4aa1296e",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 175.75757,
+              "KeyTime": 1418256000,
+              "Id": "82338357-ff79-10c8-65ff-2a36fdeec5dc",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 175.75757,
+              "KeyTime": 2187360000,
+              "Id": "7b481a9c-d51c-75de-3a09-177900a55d7f",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 2194416000,
+              "Id": "c1479f99-d14f-7ad6-1d73-6523d60a1413",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 2469600000,
+              "Id": "c2707f92-bcb2-dad4-3bd7-652f76585b44",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "OffsetPosition": 3081120024,
+      "Speed": 100,
+      "Source": "../../../media/footage/51757-2160.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "9355404c-04f7-433d-9bb3-148ebcc39345",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "5abe09bb-ff04-79ce-3382-aab54b012747",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 0,
+            "Y": 34,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "92053b2e-808b-86a7-6fba-5e10a7d1cc4e",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "9d673732-d89c-51c8-4906-06aa6724b40e",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 50,
+                    "KeyTime": 0,
+                    "Id": "18119b5e-5176-da94-7f05-a7f636c2ead6",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 131.1,
+                    "KeyTime": 388080000,
+                    "Id": "91a7fc1d-e3ae-f5cc-bc83-d1d2c94e83e3",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:ExponentialEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 142.5,
+                    "KeyTime": 1411200000,
+                    "Id": "d706fd4b-6353-1ee3-3393-45cb85903de2",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 50,
+                    "KeyTime": 2187360000,
+                    "Id": "fcb51f4d-91d7-9a49-9ace-d7a8160296f0",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 50,
+                    "KeyTime": 2469600000,
+                    "Id": "0430f8de-fa2d-1a53-9795-a191a433d5b4",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "e5579c27-5295-28f9-ae62-938a26e87222",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "675edb1d-d54b-da4b-bb32-0bf7ca20dc70",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// A dancer against one red wall: whatever is not red is printed in a single ink.\nuniform shader src;\nuniform float2 iResolution;\nfloat hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }\nhalf4 main(float2 p) {\n  float u = iResolution.x / 3840.0 * 1.6;\n  float r = (src.eval(p).r * 2.0 + src.eval(p + float2(u, 0)).r + src.eval(p - float2(u, 0)).r + src.eval(p + float2(0, u)).r + src.eval(p - float2(0, u)).r) / 6.0;\n  float a = 1.0 - smoothstep(0.03, 0.62, r);\n  // the ink does not take everywhere: small dry specks, as on a stencil print\n  float2 q = p / iResolution.x * 2200.0;\n  float dry = step(0.965, hash(floor(q * 0.9) + 27.0)) * step(0.35, hash(floor(q * 0.06) + 27.0));\n  a *= 1.0 - 0.26 * dry;\n  return half4(half3(float3(0.90466, 0.87137, 0.79130)) * a, a);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "bc5403cd-a9f7-1b17-588d-ca4912576035",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Left": 12,
+            "Top": 12,
+            "Right": 12,
+            "Bottom": 28,
+            "AutoCenter": false,
+            "AutoClip": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Clipping"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

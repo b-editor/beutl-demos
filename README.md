@@ -6,6 +6,9 @@ then refines it with native Headless mouse and keyboard events. The
 [agent scenario](#record-the-agent-demo) has Claude Code build a launch teaser from
 Beutl's agent tab. Neither captures or changes an installed desktop Beutl session.
 
+The films and screens of the landing page itself come from [`landing/`](landing/README.md),
+with a command of their own.
+
 ## Requirements
 
 - macOS for the included macOS window presentation; a working Vulkan/MoltenVK device.
@@ -93,6 +96,9 @@ original window width and DPI.
 
 ## Record the agent demo
 
+The landing page no longer shows this recording either; its own session with the agent is in
+[`landing/`](landing/README.md).
+
 ```bash
 python3 scripts/demo.py agent --stills
 python3 scripts/demo.py agent
@@ -136,7 +142,10 @@ badge and captions are drawn. A full run ends with `captures/agent-.../agent-dem
 cover a caption. The UI's animations run on the recording's clock, so they play at
 the app's own speed however long a frame takes to capture.
 
-## Update beutl-web
+## Export the hero recording for the web
+
+The landing page no longer shows this recording; see [`landing/`](landing/README.md) for
+what it shows now.
 
 ```bash
 python3 scripts/demo.py web-assets \

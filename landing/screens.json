@@ -1,0 +1,25 @@
+{
+  "launch": {"kind": "editor", "work": "launch", "element": "月", "at": 9.2, "split": 0.64, "libraryTab": 1, "play": [6.25, 11.2, 30]},
+  "launch-drag": {"kind": "drag", "work": "launch", "element": "月", "at": 9.2, "split": 0.64, "libraryTab": 1, "field": "サイズ", "goal": 240, "step": 25},
+  "properties": {"kind": "properties", "work": "launch", "element": "月", "at": 9.2, "width": 397, "height": 830},
+  "easings": {"kind": "library", "work": "launch", "element": "月", "at": 9.2, "libraryTab": 4, "width": 560, "height": 620, "motion": "library"},
+  "shader": {"kind": "properties", "work": "silk", "element": "霧の山", "at": 2, "width": 640, "height": 900, "expand": "SKSLスクリプト", "view": "effects", "motion": "scroll"},
+  "grading": {"kind": "grading", "work": "silk", "element": "霧の山", "at": 2, "width": 1100, "height": 560, "motion": "grading"},
+  "waveform": {"kind": "scope", "work": "silk", "element": "霧の山", "at": 2, "scope": "Waveform", "width": 450, "height": 300},
+  "vectorscope": {"kind": "scope", "work": "silk", "element": "霧の山", "at": 2, "scope": "Vectorscope", "width": 450, "height": 300},
+  "lyric": {"kind": "editor", "work": "lyric", "element": "れ", "at": 5.7, "split": 0.62, "libraryTab": 0, "timelineScale": 1.15, "play": [0, 6.6, 30], "follow": ["影", "に", "な", "れ", "止まらない 1"], "view": "timeline"},
+  "lyric-text": {"kind": "properties", "work": "lyric", "element": "れ", "at": 5.7, "width": 397, "height": 620, "play": [0, 6.6, 30], "follow": ["影", "に", "な", "れ", "止まらない 1"], "view": "rows", "limit": 610},
+  "graph": {"kind": "graph", "work": "tokyo", "element": "窓 渋谷", "at": 3.9, "keyFrames": 3, "skip": 1, "width": 1100, "height": 438, "motion": "easings"},
+  "watch-scene": {"kind": "properties", "work": "watch", "element": "時計の全身", "at": 9, "width": 397, "height": 900, "expand": "カメラ", "play": [0, 10.4, 12], "follow": ["ケースの縁", "コマを数える針", "時計の全身"], "view": "scene"},
+  "watch-camera": {"same": "watch-scene", "view": "camera"},
+  "shadows": {"kind": "editor", "work": "shadows", "element": "影 12", "at": 9, "split": 0.55, "libraryTab": 1, "height": 1056, "timelineScale": 0.62, "play": [0, 13.4, 24]},
+  "effects": {"kind": "library", "work": "shadows", "element": "影 12", "at": 9, "libraryTab": 1, "width": 1000, "height": 1660, "view": [1000, 1024], "motion": "library"},
+  "effects-narrow": {"kind": "library", "work": "shadows", "element": "影 12", "at": 9, "libraryTab": 1, "width": 397, "height": 1200, "view": [397, 750], "motion": "library"},
+  "nodes": {"kind": "nodes", "work": "print", "element": "塔を刷る", "at": 2, "width": 1440, "height": 810},
+  "audio": {"kind": "editor", "expand": "イコライザー", "work": "reel", "element": "音楽", "at": 10.2, "split": 0.7, "libraryTab": 3, "height": 860, "timelineScale": 0.4, "play": [0, 23.5, 12]},
+  "equalizer": {"kind": "properties", "expand": "イコライザー", "work": "reel", "element": "音楽", "at": 10.2, "width": 390, "height": 1300, "view": "equalizer", "motion": "equalizer"},
+  "agent": {"kind": "agent", "work": "agent", "width": 1400, "height": 806},
+  "agent-chat": {"same": "agent", "view": "agent"},
+  "nodes-narrow": {"kind": "nodes", "work": "print", "element": "塔を刷る", "at": 2, "width": 616, "height": 800, "places": [
+    [16, 92, 160], [16, 174, 160], [16, 376, 160], [228, 84, 160], [228, 131, 160], [228, 302, 160], [228, 349, 160], [228, 520, 160], [228, 567, 160], [440, 302, 160], [440, 396, 160]]}
+}

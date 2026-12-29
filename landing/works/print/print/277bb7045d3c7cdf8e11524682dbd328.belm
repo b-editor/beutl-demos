@@ -1,0 +1,1012 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 3528000000,
+  "ZIndex": 0,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "277bb704-5d3c-7cdf-8e11-524682dbd328",
+  "Name": "塔を刷る",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "61869c17-9c2c-fbcc-d528-bfbefc93a47e",
+      "Name": "塔を刷る",
+      "Start": 0,
+      "Duration": 3528000000,
+      "ZIndex": 0,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 2116800000,
+      "Speed": 218,
+      "Source": "../../../media/footage/4412.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "0b7420a0-c31c-de4b-038a-0bca8f7576d0",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "d7654779-caac-9864-86f2-7b1f34a9db1c",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "e7b5c27e-afa2-f384-68d6-45d0f62ebbb6",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 104,
+                    "KeyTime": 0,
+                    "Id": "5f5e51bf-0b19-8640-dae1-e8fe4aba57da",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 112,
+                    "KeyTime": 3528000000,
+                    "Id": "11f0c7e8-ac31-8ab1-d671-22e590da7260",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "f17f283e-1280-49c1-ef5f-137004055028",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "1f4a5b37-47c3-bcd6-6ac1-bb9f318339d5",
+            "Name": "三色刷り",
+            "Animations": {},
+            "Expressions": {},
+            "Model": {
+              "Nodes": [
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "2258f24b-8e7a-4c33-8ce2-d2f4acd9d675",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "64,150",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "493db5d8-d1fc-4986-ba93-8651b61eb6b1",
+                      "Name": "Output",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "6fe2770e-9175-42dc-9b52-5777671d44b1",
+                        "9641d36d-3868-4415-8778-708a3a9787a3",
+                        "d6402a48-7054-4e06-91d1-00a6e6e15f0a",
+                        "b6813b92-08c1-45da-af08-f36b8d04ba8b"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[Beutl.Engine]Beutl.Graphics.Rendering:RenderNode>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes:FilterEffectInputNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "8758b6d8-0909-4d47-af16-bf4244d819c4",
+                  "Name": "元の映像",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "64,232",
+                  "Items": [
+                    {
+                      "Connection": "6fe2770e-9175-42dc-9b52-5777671d44b1",
+                      "IsEnabled": true,
+                      "Id": "9d50e1d0-7520-4f06-ad9d-fe49fc145c01",
+                      "Name": "Input",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Rendering:RenderNode>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "7bb18a15-5916-44e3-a743-e1da3a26256d",
+                      "Name": "Preview",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[Beutl.Engine]Beutl.Media.Source:Ref<[Beutl.Engine]Beutl.Media:Bitmap>>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Utilities:PreviewNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "8132ce04-2f96-445a-99f0-f5b86fa3edf3",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "64,470",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "6b73671c-bd2e-4e9c-ba46-1914d5e3d132",
+                      "Name": "Time",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "9d3abbef-b133-4622-b4ba-f918fce97d68",
+                        "a0cb4184-8372-4a14-867c-cd24a287eb40",
+                        "140c946d-5c47-49e6-ab62-09487aa0a29e"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "60ba92ec-f540-44b9-bd04-d49a5a31e8b4",
+                      "Name": "Start",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "3f62f6be-ebc3-42cb-9192-714bad0dc5c0",
+                      "Name": "Duration",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "d06834f3-7761-48f3-be1a-b3d14fde6db3",
+                      "Name": "Progress",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[System.Private.CoreLib]System:Single>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Utilities:TimeNode"
+                },
+                {
+                  "IsExpanded": false,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "1de5695f-3bcc-4014-a7aa-b78bc5cb96a8",
+                  "Name": "桃の版",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Code": "#version 450\n// One printing plate: its ink on white, in dots at this plate's own angle\nlayout(location = 0) in vec2 uv;\nlayout(location = 0) out vec4 color;\nlayout(set = 0, binding = 0) uniform sampler2D source;\nlayout(set = 0, binding = 1) uniform Params { float angle; float cell; float time; } p;\n\nvoid main() {\n    vec2 size = vec2(textureSize(source, 0)); float u = size.x / 1920.0;\n    float step12 = floor(p.time * 8.0);\n    vec2 slip = (fract(sin(vec2(step12 + p.angle, step12 * 1.7 + p.angle)) * 4375.85) - 0.5) * 7.0 * u;\n    vec2 at = uv * size + slip;\n    float a = radians(p.angle); mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));\n    float c = p.cell * u; vec2 q = r * at; vec2 mid = (floor(q / c) + 0.5) * c;\n    vec3 rgb = pow(max(texture(source, (transpose(r) * mid) / size).rgb, 0.0), vec3(1.0 / 2.9));\n    rgb = clamp((rgb - 0.5) * 1.25 + 0.60, 0.0, 1.0);\n    float ink = pow(1.0 - rgb.g, 1.25);\n    float dot_ = length(q - mid) / c;\n    float radius = sqrt(ink) * mix(0.54, 0.74, ink);\n    float cover = 1.0 - smoothstep(radius - 0.07, radius + 0.07, dot_);\n    color = vec4(mix(vec3(1.0), pow(vec3(1.0, 0.247, 0.525), vec3(2.2)), cover), 1.0);\n}\n",
+                  "Position": "372,50",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "498b4a20-6471-4ec8-9022-262f6e7ee7af",
+                      "Name": "Out.color",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "299f1e57-9f83-473c-93d0-de2c073b1b92",
+                        "e5d98985-4da4-52e3-a039-5875ce9ae14f"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "2f0fb0c5-3123-4123-b0f5-3c331ad87cc6",
+                      "Name": "Code",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:EnginePropertyBackedInputPort<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "e5aedc7b-355b-4e02-a732-5b5177eb2184",
+                      "Name": "Error",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "Connection": "9641d36d-3868-4415-8778-708a3a9787a3",
+                      "IsEnabled": true,
+                      "Id": "952f5cbb-033b-4a11-b454-96af31c157a6",
+                      "Name": "In.source",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "34b2decd-85b3-4feb-b168-9a4bede0a5f8",
+                      "Name": "In.p",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderBuffer>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "1d303f6e-331d-4bf1-917f-dcc8a7329538",
+                      "Name": "In.p.angle",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 75,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "c5243ba7-af13-42ae-9ed6-a7300943ad55",
+                      "Name": "In.p.cell",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 12,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "9d3abbef-b133-4622-b4ba-f918fce97d68",
+                      "IsEnabled": true,
+                      "Id": "efd6e8b7-bd9d-4722-9559-b3cc1dc1fe69",
+                      "Name": "In.p.time",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "1b4a1b8e-eb02-4ca3-aca4-fb5161375b2e",
+                      "Name": "Padding",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "cf3a5680-96b4-4386-8a16-a0124ed3acdf",
+                      "Name": "ResolutionScale",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 1,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "5102dc17-1c6b-4a14-9409-2b3e91d8be28",
+                      "Name": "Format",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 2,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Backend:TextureFormat>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "08b07cb0-ee3a-4f96-8612-e26345569390",
+                      "Name": "Targets",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "b04ccc2d-c78f-4040-8d58-2469dc255d22",
+                      "Name": "Settings",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderPassConfiguration>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Shaders:ShaderFullscreenPassNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "0c45a525-733a-57fb-a7be-60308eafcc20",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "372,97",
+                  "Items": [
+                    {
+                      "Connection": "e5d98985-4da4-52e3-a039-5875ce9ae14f",
+                      "IsEnabled": true,
+                      "Id": "53493682-18fa-5f16-86c9-b04c3a3132c8",
+                      "Name": "Input",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Rendering:RenderNode>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "ed473762-69d8-5619-8ba5-e72a81a58f81",
+                      "Name": "Preview",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[Beutl.Engine]Beutl.Media.Source:Ref<[Beutl.Engine]Beutl.Media:Bitmap>>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Utilities:PreviewNode"
+                },
+                {
+                  "IsExpanded": false,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "a47f1a3b-f020-497f-932b-136d49ef1a3b",
+                  "Name": "青の版",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Code": "#version 450\n// One printing plate: its ink on white, in dots at this plate's own angle\nlayout(location = 0) in vec2 uv;\nlayout(location = 0) out vec4 color;\nlayout(set = 0, binding = 0) uniform sampler2D source;\nlayout(set = 0, binding = 1) uniform Params { float angle; float cell; float time; } p;\n\nvoid main() {\n    vec2 size = vec2(textureSize(source, 0)); float u = size.x / 1920.0;\n    float step12 = floor(p.time * 8.0);\n    vec2 slip = (fract(sin(vec2(step12 + p.angle, step12 * 1.7 + p.angle)) * 4375.85) - 0.5) * 7.0 * u;\n    vec2 at = uv * size + slip;\n    float a = radians(p.angle); mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));\n    float c = p.cell * u; vec2 q = r * at; vec2 mid = (floor(q / c) + 0.5) * c;\n    vec3 rgb = pow(max(texture(source, (transpose(r) * mid) / size).rgb, 0.0), vec3(1.0 / 2.9));\n    rgb = clamp((rgb - 0.5) * 1.25 + 0.60, 0.0, 1.0);\n    float ink = pow(1.0 - rgb.r, 1.25);\n    float dot_ = length(q - mid) / c;\n    float radius = sqrt(ink) * mix(0.54, 0.74, ink);\n    float cover = 1.0 - smoothstep(radius - 0.07, radius + 0.07, dot_);\n    color = vec4(mix(vec3(1.0), pow(vec3(0.07, 0.275, 1.0), vec3(2.2)), cover), 1.0);\n}\n",
+                  "Position": "372,290",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "483a6e73-b19a-4dd7-97cb-02c96657ec2f",
+                      "Name": "Out.color",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "5a31d886-1c19-49ed-a325-2fd5fce018c5",
+                        "da095d45-ee3d-571a-ae8f-35e9bcc86e38"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "c0844d5c-55b4-4aed-a63a-f9de98f57b54",
+                      "Name": "Code",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:EnginePropertyBackedInputPort<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "4cdb7b46-22f1-42c9-a86d-148451a5c000",
+                      "Name": "Error",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "Connection": "d6402a48-7054-4e06-91d1-00a6e6e15f0a",
+                      "IsEnabled": true,
+                      "Id": "0e6fe377-7f1f-41b6-bb60-46d3f39f685d",
+                      "Name": "In.source",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "a39cfa05-9836-4d07-adce-41699c1bb36a",
+                      "Name": "In.p",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderBuffer>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "8de89875-bdf7-44d1-9c8e-2bbc15b81bb3",
+                      "Name": "In.p.angle",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 15,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "8c02db3c-bc87-45ca-b2b1-b8b2aff28cfd",
+                      "Name": "In.p.cell",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 12,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "a0cb4184-8372-4a14-867c-cd24a287eb40",
+                      "IsEnabled": true,
+                      "Id": "eaf36510-dae7-4aa1-888c-83692deab8b3",
+                      "Name": "In.p.time",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "c5a355e7-2dd4-4e5f-9192-f9cbbcac30af",
+                      "Name": "Padding",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "c174ba4c-7704-4680-ab45-a8ff7ec2e461",
+                      "Name": "ResolutionScale",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 1,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "90689e81-6de5-49a0-97a7-735a870aa7cb",
+                      "Name": "Format",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 2,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Backend:TextureFormat>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "3bfd3ca0-f404-4669-a025-fe71cede09b4",
+                      "Name": "Targets",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "d7ac262f-52b8-43ee-b628-af79b5577d0f",
+                      "Name": "Settings",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderPassConfiguration>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Shaders:ShaderFullscreenPassNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "701f0c45-9cb9-52bd-ae0a-6f7390fdf852",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "372,337",
+                  "Items": [
+                    {
+                      "Connection": "da095d45-ee3d-571a-ae8f-35e9bcc86e38",
+                      "IsEnabled": true,
+                      "Id": "f2a3d005-33dc-54e0-8740-8d2f2f8938fe",
+                      "Name": "Input",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Rendering:RenderNode>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "82fc7bb7-e523-5835-b982-f7a4be89271a",
+                      "Name": "Preview",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[Beutl.Engine]Beutl.Media.Source:Ref<[Beutl.Engine]Beutl.Media:Bitmap>>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Utilities:PreviewNode"
+                },
+                {
+                  "IsExpanded": false,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "7a051d30-d2d2-4f22-8f7f-7cc94f2afdb5",
+                  "Name": "黄の版",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Code": "#version 450\n// One printing plate: its ink on white, in dots at this plate's own angle\nlayout(location = 0) in vec2 uv;\nlayout(location = 0) out vec4 color;\nlayout(set = 0, binding = 0) uniform sampler2D source;\nlayout(set = 0, binding = 1) uniform Params { float angle; float cell; float time; } p;\n\nvoid main() {\n    vec2 size = vec2(textureSize(source, 0)); float u = size.x / 1920.0;\n    float step12 = floor(p.time * 8.0);\n    vec2 slip = (fract(sin(vec2(step12 + p.angle, step12 * 1.7 + p.angle)) * 4375.85) - 0.5) * 7.0 * u;\n    vec2 at = uv * size + slip;\n    float a = radians(p.angle); mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));\n    float c = p.cell * u; vec2 q = r * at; vec2 mid = (floor(q / c) + 0.5) * c;\n    vec3 rgb = pow(max(texture(source, (transpose(r) * mid) / size).rgb, 0.0), vec3(1.0 / 2.9));\n    rgb = clamp((rgb - 0.5) * 1.25 + 0.60, 0.0, 1.0);\n    float ink = pow(1.0 - rgb.b, 1.25);\n    float dot_ = length(q - mid) / c;\n    float radius = sqrt(ink) * mix(0.54, 0.74, ink);\n    float cover = 1.0 - smoothstep(radius - 0.07, radius + 0.07, dot_);\n    color = vec4(mix(vec3(1.0), pow(vec3(1.0, 0.81, 0.0), vec3(2.2)), cover), 1.0);\n}\n",
+                  "Position": "372,530",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "f9b4b084-a19b-4624-9d8c-43b130c7e4be",
+                      "Name": "Out.color",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "967f08ef-ef50-428a-9f2e-46705b32901f",
+                        "f39175c1-2abb-53d3-9bd1-2e588098730c"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "ca7fa1d5-05bf-4257-bc88-356ec9a40af9",
+                      "Name": "Code",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:EnginePropertyBackedInputPort<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "b506add9-4cf8-44de-b059-070a9fb8000b",
+                      "Name": "Error",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "Connection": "b6813b92-08c1-45da-af08-f36b8d04ba8b",
+                      "IsEnabled": true,
+                      "Id": "92135f0e-7bb5-4580-88b7-53c022a51f9d",
+                      "Name": "In.source",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "2c75edbe-e29d-4bfd-8d82-2d50aab3fdc6",
+                      "Name": "In.p",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderBuffer>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "e234b2d1-e69f-4c1f-9add-081c62333bb3",
+                      "Name": "In.p.angle",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "60b5df4d-f007-4b91-8786-2c7e149515d9",
+                      "Name": "In.p.cell",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 12,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "140c946d-5c47-49e6-ab62-09487aa0a29e",
+                      "IsEnabled": true,
+                      "Id": "3bc8c8df-5f5c-4371-bd02-d70b282e18c9",
+                      "Name": "In.p.time",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "ffb66cde-ddd8-435c-a04b-fb5ce375c766",
+                      "Name": "Padding",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "99794c13-6e2f-4ce1-be48-cfb7de3780cc",
+                      "Name": "ResolutionScale",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 1,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "f1300296-3e93-4f3c-8a43-031851d48a73",
+                      "Name": "Format",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 2,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Backend:TextureFormat>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "10893f8f-85a5-46b1-b277-26c5e32d8db9",
+                      "Name": "Targets",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "510af424-23b5-4015-981c-6b3a5e2c0c0d",
+                      "Name": "Settings",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderPassConfiguration>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Shaders:ShaderFullscreenPassNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "e0547c67-a4dd-554d-bf43-a77b60c3d5ac",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "372,577",
+                  "Items": [
+                    {
+                      "Connection": "f39175c1-2abb-53d3-9bd1-2e588098730c",
+                      "IsEnabled": true,
+                      "Id": "24d646fa-e7b0-5364-8e62-92a649f37206",
+                      "Name": "Input",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Rendering:RenderNode>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "2ecf629f-e1e3-5673-8c90-fafa51de7e36",
+                      "Name": "Preview",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[Beutl.Engine]Beutl.Media.Source:Ref<[Beutl.Engine]Beutl.Media:Bitmap>>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Utilities:PreviewNode"
+                },
+                {
+                  "IsExpanded": false,
+                  "EditorSize": {
+                    "Width": 200
+                  },
+                  "IsEnabled": true,
+                  "Id": "6aeb96ca-63da-4925-af5e-55278c79c159",
+                  "Name": "重ねて刷る",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Code": "#version 450\n// Three inks on warm paper: each plate takes its share of the light away\nlayout(location = 0) in vec2 uv;\nlayout(location = 0) out vec4 color;\nlayout(set = 0, binding = 0) uniform sampler2D pink;\nlayout(set = 0, binding = 1) uniform sampler2D blue;\nlayout(set = 0, binding = 2) uniform sampler2D yellow;\n\nvoid main() {\n    vec3 paper = pow(vec3(0.957, 0.941, 0.902), vec3(2.2));\n    color = vec4(paper * texture(pink, uv).rgb * texture(blue, uv).rgb * texture(yellow, uv).rgb, 1.0);\n}\n",
+                  "Position": "880,390",
+                  "Items": [
+                    {
+                      "IsEnabled": true,
+                      "Id": "679f8fa7-1926-417c-863c-1571a088c10c",
+                      "Name": "Out.color",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [
+                        "437077aa-c0ed-4758-bc9a-a6f46eb0db69"
+                      ],
+                      "$type": "[Beutl.NodeGraph]:OutputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "124895ff-b937-487b-9121-7c913b5cacc7",
+                      "Name": "Code",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:EnginePropertyBackedInputPort<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "e83229e8-6dc1-4c65-a99e-a7d9403d0023",
+                      "Name": "Error",
+                      "Animations": {},
+                      "Expressions": {},
+                      "$type": "[Beutl.NodeGraph]:NodeMonitor<[System.Private.CoreLib]System:String>"
+                    },
+                    {
+                      "Connection": "299f1e57-9f83-473c-93d0-de2c073b1b92",
+                      "IsEnabled": true,
+                      "Id": "e30fb3e5-bfaa-4d2e-89a2-cb7ab7803aac",
+                      "Name": "In.pink",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "5a31d886-1c19-49ed-a325-2fd5fce018c5",
+                      "IsEnabled": true,
+                      "Id": "38de3f5b-5917-4038-94df-0f61d2905e06",
+                      "Name": "In.blue",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "967f08ef-ef50-428a-9f2e-46705b32901f",
+                      "IsEnabled": true,
+                      "Id": "3534fc3a-8fc5-4f26-b54c-d844664ae33e",
+                      "Name": "In.yellow",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "bd447aba-fe41-41de-9e6a-1390cdfb385d",
+                      "Name": "Padding",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 0,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "647d77d3-ca9f-4e40-a629-1bcb8559f37b",
+                      "Name": "ResolutionScale",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 1,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Single>"
+                    },
+                    {
+                      "Connection": "00000000-0000-0000-0000-000000000000",
+                      "IsEnabled": true,
+                      "Id": "5ea68b9e-0780-4b01-92c3-68c79d489f94",
+                      "Name": "Format",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": 2,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[Beutl.Engine]Beutl.Graphics.Backend:TextureFormat>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "4d05b72c-68fe-4918-a18b-13e4d2fb649c",
+                      "Name": "Targets",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderGraphValue<[Beutl.Engine]Beutl.Graphics.Shaders:ShaderImage>>"
+                    },
+                    {
+                      "IsEnabled": true,
+                      "Id": "34b082d1-9e53-4f84-a6df-91cace7866c8",
+                      "Name": "Settings",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Connections": [],
+                      "$type": "[Beutl.NodeGraph]:ListInputPort<[Beutl.NodeGraph].Nodes.Shaders:ShaderPassConfiguration>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes.Shaders:ShaderFullscreenPassNode"
+                },
+                {
+                  "IsExpanded": true,
+                  "EditorSize": {
+                    "Width": 186
+                  },
+                  "IsEnabled": true,
+                  "Id": "ad2809ae-c3b1-4007-81df-4e4c42eb877e",
+                  "Name": "",
+                  "Animations": {},
+                  "Expressions": {},
+                  "Position": "1190,374",
+                  "Items": [
+                    {
+                      "Connection": "437077aa-c0ed-4758-bc9a-a6f46eb0db69",
+                      "IsEnabled": true,
+                      "Id": "90d1e61c-406e-4ad5-928d-03d587af639e",
+                      "Name": "Output",
+                      "Animations": {},
+                      "Expressions": {},
+                      "Setter": null,
+                      "$type": "[Beutl.NodeGraph]:DefaultInputPort<[System.Private.CoreLib]System:Object>"
+                    }
+                  ],
+                  "$type": "[Beutl.NodeGraph].Nodes:OutputNode"
+                }
+              ],
+              "AllConnections": [
+                {
+                  "Input": "9d50e1d0-7520-4f06-ad9d-fe49fc145c01",
+                  "Output": "493db5d8-d1fc-4986-ba93-8651b61eb6b1",
+                  "Status": 2,
+                  "Id": "6fe2770e-9175-42dc-9b52-5777671d44b1",
+                  "Name": ""
+                },
+                {
+                  "Input": "952f5cbb-033b-4a11-b454-96af31c157a6",
+                  "Output": "493db5d8-d1fc-4986-ba93-8651b61eb6b1",
+                  "Status": 2,
+                  "Id": "9641d36d-3868-4415-8778-708a3a9787a3",
+                  "Name": ""
+                },
+                {
+                  "Input": "efd6e8b7-bd9d-4722-9559-b3cc1dc1fe69",
+                  "Output": "6b73671c-bd2e-4e9c-ba46-1914d5e3d132",
+                  "Status": 2,
+                  "Id": "9d3abbef-b133-4622-b4ba-f918fce97d68",
+                  "Name": ""
+                },
+                {
+                  "Input": "e30fb3e5-bfaa-4d2e-89a2-cb7ab7803aac",
+                  "Output": "498b4a20-6471-4ec8-9022-262f6e7ee7af",
+                  "Status": 2,
+                  "Id": "299f1e57-9f83-473c-93d0-de2c073b1b92",
+                  "Name": ""
+                },
+                {
+                  "Input": "0e6fe377-7f1f-41b6-bb60-46d3f39f685d",
+                  "Output": "493db5d8-d1fc-4986-ba93-8651b61eb6b1",
+                  "Status": 2,
+                  "Id": "d6402a48-7054-4e06-91d1-00a6e6e15f0a",
+                  "Name": ""
+                },
+                {
+                  "Input": "eaf36510-dae7-4aa1-888c-83692deab8b3",
+                  "Output": "6b73671c-bd2e-4e9c-ba46-1914d5e3d132",
+                  "Status": 2,
+                  "Id": "a0cb4184-8372-4a14-867c-cd24a287eb40",
+                  "Name": ""
+                },
+                {
+                  "Input": "38de3f5b-5917-4038-94df-0f61d2905e06",
+                  "Output": "483a6e73-b19a-4dd7-97cb-02c96657ec2f",
+                  "Status": 2,
+                  "Id": "5a31d886-1c19-49ed-a325-2fd5fce018c5",
+                  "Name": ""
+                },
+                {
+                  "Input": "92135f0e-7bb5-4580-88b7-53c022a51f9d",
+                  "Output": "493db5d8-d1fc-4986-ba93-8651b61eb6b1",
+                  "Status": 2,
+                  "Id": "b6813b92-08c1-45da-af08-f36b8d04ba8b",
+                  "Name": ""
+                },
+                {
+                  "Input": "3bc8c8df-5f5c-4371-bd02-d70b282e18c9",
+                  "Output": "6b73671c-bd2e-4e9c-ba46-1914d5e3d132",
+                  "Status": 2,
+                  "Id": "140c946d-5c47-49e6-ab62-09487aa0a29e",
+                  "Name": ""
+                },
+                {
+                  "Input": "3534fc3a-8fc5-4f26-b54c-d844664ae33e",
+                  "Output": "f9b4b084-a19b-4624-9d8c-43b130c7e4be",
+                  "Status": 2,
+                  "Id": "967f08ef-ef50-428a-9f2e-46705b32901f",
+                  "Name": ""
+                },
+                {
+                  "Input": "90d1e61c-406e-4ad5-928d-03d587af639e",
+                  "Output": "679f8fa7-1926-417c-863c-1571a088c10c",
+                  "Status": 2,
+                  "Id": "437077aa-c0ed-4758-bc9a-a6f46eb0db69",
+                  "Name": ""
+                },
+                {
+                  "Input": "53493682-18fa-5f16-86c9-b04c3a3132c8",
+                  "Output": "498b4a20-6471-4ec8-9022-262f6e7ee7af",
+                  "Status": 2,
+                  "Id": "e5d98985-4da4-52e3-a039-5875ce9ae14f",
+                  "Name": ""
+                },
+                {
+                  "Input": "f2a3d005-33dc-54e0-8740-8d2f2f8938fe",
+                  "Output": "483a6e73-b19a-4dd7-97cb-02c96657ec2f",
+                  "Status": 2,
+                  "Id": "da095d45-ee3d-571a-ae8f-35e9bcc86e38",
+                  "Name": ""
+                },
+                {
+                  "Input": "24d646fa-e7b0-5364-8e62-92a649f37206",
+                  "Output": "f9b4b084-a19b-4624-9d8c-43b130c7e4be",
+                  "Status": 2,
+                  "Id": "f39175c1-2abb-53d3-9bd1-2e588098730c",
+                  "Name": ""
+                }
+              ],
+              "IsEnabled": true,
+              "Id": "145257dd-9b26-4529-a519-c8ab27b7476f",
+              "Name": "",
+              "Animations": {},
+              "Expressions": {},
+              "$type": "[Beutl.NodeGraph]:GraphModel"
+            },
+            "$type": "[Beutl.NodeGraph]:NodeGraphFilterEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

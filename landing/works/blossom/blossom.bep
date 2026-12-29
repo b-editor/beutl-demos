@@ -1,0 +1,11 @@
+{
+  "Id": "47e0af01-a718-46b0-9cdb-4c662d82d1b5",
+  "Name": "",
+  "items": [
+    "blossom/blossom.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

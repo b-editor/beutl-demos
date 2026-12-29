@@ -1,0 +1,111 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1411200000,
+  "ZIndex": 3,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "c861501e-41f2-0b79-b71d-a0d1e0d95cb5",
+  "Name": "影 煙の濃さ（マット）",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "65fa95ec-232e-5a04-b8ea-2da8d386880a",
+      "Name": "影 煙の濃さ（マット）",
+      "Start": 0,
+      "Duration": 1411200000,
+      "ZIndex": 3,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 6632640000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33899.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "e2b54c8e-8c40-dece-1643-c209eac11c21",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "32d54500-3e36-6894-0860-d43ff31dd4e8",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "1cb636ad-8e57-2df9-ec43-5046733bdb6e",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 100,
+                    "KeyTime": 0,
+                    "Id": "fc6ebc71-5850-7bb6-5cfe-18ff173f3ee5",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 106,
+                    "KeyTime": 1411200000,
+                    "Id": "5b2e4592-e0c1-6f76-f2e2-5f227d06ffc2",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "e7cd36cd-d47c-0a20-e555-d4f6e8d973bf",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "bbe48068-9286-eb48-eea5-9932d6e8f96c",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// How much smoke there is to catch the light: bright where it hangs, black where the dancer and the shadows are.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb) * 0.4;\n  for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; c += float3(src.eval(at + float2(cos(a), sin(a)) * 2.0 * u).rgb) * 0.1; }\n  float v = pow(max(max(c.r, c.b), 0.0), 0.4545);\n  float d = smoothstep(0.27, 0.60, v);\n  return half4(half3(d * mix(0.55, 1.0, v)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

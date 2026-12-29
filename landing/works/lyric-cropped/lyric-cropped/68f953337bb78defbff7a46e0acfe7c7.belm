@@ -1,0 +1,146 @@
+{
+  "Start": 1411200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1058400000,
+  "ZIndex": 0,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "68f95333-7bb7-8def-bff7-a46e0acfe7c7",
+  "Name": "止まらない 映像",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "4cdcc0da-46d0-5f1b-ea1a-e2539ae2b4ce",
+      "Name": "止まらない 映像",
+      "Start": 1411200000,
+      "Duration": 1058400000,
+      "ZIndex": 0,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 1023120000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33903.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "43d42b12-27dd-6842-f350-9a073bb866e9",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "c9f3181d-401c-5232-d79a-eecf5539e4c0",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "ca180af0-1b5b-eabe-9f22-0bb8e4d0d7fc",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 122,
+                    "KeyTime": 0,
+                    "Id": "a1d6d53d-c6ee-74ff-bf1c-b5436c0f580e",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 112,
+                    "KeyTime": 1058400000,
+                    "Id": "31d4eee7-739a-cbb2-b706-7e6825193ca8",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "678f6e21-3a23-e50b-3b53-4e2f34df5c3e",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -40,
+            "Y": 40,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "b6784f97-f347-1a72-1dda-9c4987809f98",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "d2eddf77-ec10-f710-7a07-e94cdbfd1438",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// Whatever the light does not come through becomes one black shape.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb), b = c * 0.2;\n  for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; b += float3(src.eval(at + float2(cos(a), sin(a)) * 5.0 * u).rgb) * 0.1; }\n  // purple smoke is blue; the shirt print is red\n  float v = pow(max(b.b, 0.0), 0.4545);\n  float open = smoothstep(0.17, 0.33, v);\n  return half4(half3(c * mix(0.05, 1.0, open)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "982a5afb-5db4-9708-8887-8b3fada9e76d",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Temperature": 0,
+            "Tint": 0,
+            "Exposure": 0.35,
+            "Contrast": 46,
+            "ContrastPivot": 0.17,
+            "Saturation": 26,
+            "Vibrance": 0,
+            "Hue": 0,
+            "LowRange": 40,
+            "HighRange": 60,
+            "Shadows": "0, 0, 0",
+            "Midtones": "0, 0, 0",
+            "Highlights": "0, 0, 0",
+            "Lift": "0, 0, 0",
+            "Gamma": "1, 1, 1",
+            "Gain": "1, 1, 1",
+            "Offset": "0, 0, 0",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:ColorGrading"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

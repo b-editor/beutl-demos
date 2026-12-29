@@ -1,0 +1,11 @@
+{
+  "Id": "5b362428-e981-4624-b979-718d376b2508",
+  "Name": "",
+  "items": [
+    "launch-cropped/launch-cropped.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

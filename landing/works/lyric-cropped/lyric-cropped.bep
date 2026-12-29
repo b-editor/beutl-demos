@@ -1,0 +1,11 @@
+{
+  "Id": "e8b77828-364c-4309-a0f3-48a42a61fe6e",
+  "Name": "",
+  "items": [
+    "lyric-cropped/lyric-cropped.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

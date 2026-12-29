@@ -1,0 +1,173 @@
+{
+  "Start": 3175200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1481760000,
+  "ZIndex": 2,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "d2892da8-d0cb-6b8b-208f-3809e0323732",
+  "Name": "影",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "27b78689-62b5-97e8-488c-12c927c1d227",
+      "Name": "影",
+      "Start": 3175200000,
+      "Duration": 1481760000,
+      "ZIndex": 2,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "c04a6bf3-8e7d-0450-ed1d-5fe634cf8c1f",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "c118490b-504c-1fb5-5e64-1190b886529b",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 23990400,
+              "Id": "680c1d28-bccd-c4be-9f79-1575be71f0b8",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 35,
+              "KeyTime": 47275200,
+              "Id": "55231475-1efd-73d3-e4c4-1ee214f793e5",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 70560000,
+              "Id": "65eb8fa0-9c84-057a-4413-3daf01d3105a",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 705600000,
+              "Id": "36091af9-9d4f-c2ba-3335-34b423333c1f",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Size": 520,
+      "FontFamily": "Dela Gothic One",
+      "FontStyle": 0,
+      "FontWeight": 400,
+      "Spacing": 0,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "影",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "e3faa10a-57e1-5fb6-a9c5-2736faa5a5bf",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#ffffe3ee",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "62c9e95d-7fdd-9699-12d8-c4dec970f397",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "c85ff8ff-8b1e-cfd9-2514-c789e61e93c0",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "3462e05b-61c5-75c9-d0b7-84920d1d8ca4",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 126,
+                    "KeyTime": 0,
+                    "Id": "35796343-4b60-1607-1ec4-1b80622bfdf6",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 100,
+                    "KeyTime": 211680000,
+                    "Id": "2f13143d-6829-0b60-70b7-c13227375b33",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:ExponentialEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "bd0913f4-9b3c-67d5-3eff-d84a727e4d4a",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -455,
+            "Y": -245,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "165e1501-b039-4f1c-9bbb-62487111583a",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

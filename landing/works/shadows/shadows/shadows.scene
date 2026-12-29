@@ -1,0 +1,24 @@
+{
+  "FrameSize": "1920, 1080",
+  "FrameRate": "24",
+  "SampleRate": 48000,
+  "ChannelLayout": 1,
+  "Bpm": 120,
+  "BeatSubdivisions": 4,
+  "BeatOffset": 0,
+  "Start": 0,
+  "Duration": 9525600000,
+  "MasterVolume": 100,
+  "Layers": [],
+  "Id": "004fb490-397a-4eeb-a801-1927bf338d73",
+  "Name": "shadows",
+  "Width": 1920,
+  "Height": 1080,
+  "Groups": [],
+  "Markers": [],
+  "Elements": {
+    "Include": "**/*.belm"
+  },
+  "$type": "[Beutl.ProjectSystem]:Scene",
+  "minAppVersion": "2.0.0-preview.22"
+}

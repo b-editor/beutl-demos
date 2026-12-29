@@ -1,0 +1,100 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 5644800000,
+  "ZIndex": 2,
+  "AccentColor": "#ff76d082",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "ac93c528-47ac-26ac-bed0-16448ca981ca",
+  "Name": "日付",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "501b0dd8-6246-11a8-42e7-ae6000ba56b0",
+      "Name": "日付",
+      "Start": 0,
+      "Duration": 5644800000,
+      "ZIndex": 2,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "9cd51f1c-b47c-8add-35d4-29068e631eaf",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "9938572e-41b8-5f04-c1ff-c1cd2147057a",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 282240000,
+              "Id": "08dfe051-1571-b835-90fc-c3bfeb69355a",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 5150880000,
+              "Id": "78505ac9-670a-03d4-beeb-72d1ed09e8b3",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 0,
+              "KeyTime": 5574240000,
+              "Id": "4c749326-3edc-55ab-8134-8b0a561035ff",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Script": "float Day(float t)\n{\n    float d = 13.0f;\n    d = Lerp(d, 14.4f, Clamp((t - 0f) / 0.35f, 0f, 1f));\n    d = Lerp(d, 26.5f, Clamp((t - 0.35f) / 2.65f, 0f, 1f));\n    d = Lerp(d, 31.5f, Clamp((t - 3.0f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 40f, Clamp((t - 4.0f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 56f, Clamp((t - 5.0f) / 1.60f, 0f, 1f));\n    d = Lerp(d, 63.5f, Clamp((t - 6.6f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 70f, Clamp((t - 7.6f) / 1.00f, 0f, 1f));\n    return d;\n}\nint n = (int)Day(Time);\nint m = n < 31 ? 3 : n < 61 ? 4 : 5, d = n < 31 ? n + 1 : n < 61 ? n - 30 : n - 60;\nCanvas.FillStyle = Colors.White;\nCanvas.TextAlign = CanvasTextAlign.Right;\nCanvas.SetFont(\"Barlow Condensed\", 310, FontWeight.SemiBold); Canvas.FillText($\"{m}\", 1352, 868);\nCanvas.FillText($\"{d}\", 1734, 868);\nCanvas.TextAlign = CanvasTextAlign.Left;\nCanvas.SetFont(\"Zen Kaku Gothic New\", 62, FontWeight.Bold); Canvas.FillText(\"月\", 1362, 864); Canvas.FillText(\"日\", 1744, 864);\n",
+      "Width": 1920,
+      "Height": 1080,
+      "Parameters": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "19cecf32-b3f1-45dd-9e80-091a7f83c017",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "b6902d5d-1b9d-4f68-99a9-613ca7851300",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:CSharpScriptDrawable"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

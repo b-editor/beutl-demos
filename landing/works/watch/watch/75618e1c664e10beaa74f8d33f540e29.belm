@@ -1,0 +1,42 @@
+{
+  "Start": 2681280000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1693440000,
+  "ZIndex": 8,
+  "AccentColor": "#ffd6c275",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "75618e1c-664e-10be-aa74-f8d33f540e29",
+  "Name": "窓の光",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "04d4027e-1962-67aa-6a6b-afa934a94271",
+      "Name": "窓の光",
+      "Start": 2681280000,
+      "Duration": 1693440000,
+      "ZIndex": 8,
+      "Animations": {},
+      "Expressions": {},
+      "Direction": "0.8,0.75,1",
+      "ShadowDistance": 1600,
+      "ShadowMapSize": 700,
+      "Color": "#fffff4e6",
+      "Intensity": 3.1,
+      "CastsShadow": true,
+      "ShadowBias": 0.0006,
+      "ShadowNormalBias": 0.6,
+      "ShadowStrength": 1,
+      "ShadowSoftness": 2.2,
+      "$type": "[Beutl.Engine]Beutl.Graphics3D.Lighting:DirectionalLight3D"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,11 @@
+{
+  "Id": "69ee7388-9cbc-429e-8416-75dfb1dc5c46",
+  "Name": "",
+  "items": [
+    "blossom-cropped/blossom-cropped.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,202 @@
+{
+  "footage": {
+    "ig_wide.mp4": {
+      "url": "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~orig.mp4",
+      "start": 30,
+      "length": 54,
+      "filter": "scale=1920:-2:flags=lanczos",
+      "width": 1920,
+      "height": 1080,
+      "frames": 3238
+    },
+    "ig_tight.mp4": {
+      "url": "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~orig.mp4",
+      "start": 28,
+      "length": 14,
+      "filter": "crop=1920:1080:1040:960",
+      "width": 1920,
+      "height": 1080,
+      "frames": 840
+    },
+    "sun_a.mp4": {
+      "url": "https://images-assets.nasa.gov/video/SLS_KSC_01282026_ART%20II%20at%20Pad%20sunset%20anamorphic/SLS_KSC_01282026_ART%20II%20at%20Pad%20sunset%20anamorphic~orig.mp4",
+      "start": 20,
+      "length": 9,
+      "filter": "scale=3072:-2:flags=lanczos",
+      "width": 3072,
+      "height": 1080,
+      "frames": 270
+    },
+    "sun_b.mp4": {
+      "url": "https://images-assets.nasa.gov/video/SLS_KSC_01282026_ART%20II%20at%20Pad%20sunset%20anamorphic/SLS_KSC_01282026_ART%20II%20at%20Pad%20sunset%20anamorphic~orig.mp4",
+      "start": 0,
+      "length": 9,
+      "filter": "scale=3072:-2:flags=lanczos",
+      "width": 3072,
+      "height": 1080,
+      "frames": 270
+    },
+    "ridge.mp4": {
+      "url": "https://assets.mixkit.co/videos/44269/44269-2160.mp4",
+      "filter": "scale=1920:-2:flags=lanczos",
+      "width": 1920,
+      "height": 1080,
+      "frames": 412
+    },
+    "33899.mp4": {
+      "url": "https://assets.mixkit.co/videos/33899/33899-2160.mp4",
+      "filter": "scale=1920:-2:flags=lanczos",
+      "width": 1920,
+      "height": 1080,
+      "frames": 448
+    },
+    "33903.mp4": {
+      "url": "https://assets.mixkit.co/videos/33903/33903-2160.mp4",
+      "filter": "scale=1920:-2:flags=lanczos",
+      "width": 1920,
+      "height": 1080,
+      "frames": 543
+    },
+    "51756-2160.mp4": {
+      "url": "https://assets.mixkit.co/videos/51756/51756-2160.mp4",
+      "width": 3840,
+      "height": 2160,
+      "frames": 397
+    },
+    "51757-2160.mp4": {
+      "url": "https://assets.mixkit.co/videos/51757/51757-2160.mp4",
+      "width": 3840,
+      "height": 2160,
+      "frames": 399
+    },
+    "4109.mp4": {
+      "url": "https://assets.mixkit.co/videos/4109/4109-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 350
+    },
+    "4308.mp4": {
+      "url": "https://assets.mixkit.co/videos/4308/4308-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 369
+    },
+    "4383.mp4": {
+      "url": "https://assets.mixkit.co/videos/4383/4383-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 420
+    },
+    "4403.mp4": {
+      "url": "https://assets.mixkit.co/videos/4403/4403-2160.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 247
+    },
+    "4412.mp4": {
+      "url": "https://assets.mixkit.co/videos/4412/4412-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 420
+    },
+    "4447.mp4": {
+      "url": "https://assets.mixkit.co/videos/4447/4447-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 350
+    },
+    "4449.mp4": {
+      "url": "https://assets.mixkit.co/videos/4449/4449-2160.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 229
+    },
+    "4455.mp4": {
+      "url": "https://assets.mixkit.co/videos/4455/4455-1080.mp4",
+      "length": 14,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 411
+    },
+    "4401b.mp4": {
+      "url": "https://assets.mixkit.co/videos/4401/4401-1080.mp4",
+      "start": 11,
+      "length": 8.7,
+      "filter": "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080",
+      "width": 1920,
+      "height": 1080,
+      "frames": 261
+    }
+  },
+  "fonts": {
+    "ZenOldMincho-Medium.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/zenoldmincho/ZenOldMincho-Medium.ttf",
+      "sha256": "e60c7961e5110d0f08f902de43fe60865f1538845ff2092c779837257efac3bf"
+    },
+    "ZenOldMincho-Black.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/zenoldmincho/ZenOldMincho-Black.ttf",
+      "sha256": "84a80d8bca79d7d9478935045b216ed003ad40fdea5fd9116d524eb26e872cdc"
+    },
+    "ZenKakuGothicNew-Medium.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/zenkakugothicnew/ZenKakuGothicNew-Medium.ttf",
+      "sha256": "651a3f7280b7f36262601ee76d8388a8dc4372dcc67aff025a608939a562b525"
+    },
+    "ZenKakuGothicNew-Bold.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
+      "sha256": "0081cedabc4921982fcd061f845a005664ac7fb642af2dd34b4007bc63ccd235"
+    },
+    "ZenKakuGothicNew-Black.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/zenkakugothicnew/ZenKakuGothicNew-Black.ttf",
+      "sha256": "795819a979184981842994d8f4eb9e14ce443d687bd5e731d6ca67ded8f92261"
+    },
+    "DelaGothicOne-Regular.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/delagothicone/DelaGothicOne-Regular.ttf",
+      "sha256": "4ff87a0965f1b0505e5a2c58424bc6ad3cff27e56a82f21c2fc9d6b0e3857ee2"
+    },
+    "BarlowCondensed-Medium.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/barlowcondensed/BarlowCondensed-Medium.ttf",
+      "sha256": "262bd143292ce479ee0cd09a42b47ab173fca8e9c6eb5ed0b5c8a845bc371d17"
+    },
+    "BarlowCondensed-SemiBold.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/6c4ff7159f6296ebd06b92d8010b086fcb795409/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+      "sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9"
+    }
+  },
+  "watch": {
+    "pocket_watch_4k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/pocket_watch/pocket_watch_4k.gltf",
+      "sha256": "e997cf6d6aa046fc39b7796c66a5dd3b06a3980f1bba24556b085dae0bdcb499"
+    },
+    "pocket_watch.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/pocket_watch/pocket_watch.bin",
+      "sha256": "95a268728180a2616ecc65b9b63f6b89404b68a0fcac8071ba969d6b77c2ff0e"
+    },
+    "pocket_watch_diff_4k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/pocket_watch/pocket_watch_diff_4k.jpg",
+      "sha256": "a671d6022498af14278a9fac4a0af364e67ccae932dd86e4b3a684996a26c15a"
+    },
+    "pocket_watch_arm_4k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/pocket_watch/pocket_watch_arm_4k.jpg",
+      "sha256": "de63d61e28e7c62e43a63d1027dcf77e223be436f81f4ca4e5ad07a75510dd1e"
+    },
+    "pocket_watch_nor_gl_4k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/pocket_watch/pocket_watch_nor_gl_4k.jpg",
+      "sha256": "97933d7cddf327638419f473f6aadb1e95c44a429abdbda8d5e1ab0b5f7921f6"
+    }
+  }
+}

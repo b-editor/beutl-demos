@@ -1,0 +1,121 @@
+{
+  "Start": 2646000000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 176400000,
+  "ZIndex": 0,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "a12e040c-7d9c-2de4-e407-90f5fc1b5dbf",
+  "Name": "に 連打 映像",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "eaeb6b22-2bd0-3c83-9647-8156416b3212",
+      "Name": "に 連打 映像",
+      "Start": 2646000000,
+      "Duration": 176400000,
+      "ZIndex": 0,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 2328480000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33899.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "aeec6769-8992-e883-1969-a76c71136ff1",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "bea95fd0-79bf-86b2-2850-e1f72039a649",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Scale": 190,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "72b7edb1-1a86-ff40-75d3-9a8dca14cf17",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 0,
+            "Y": 60,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "960f6a9d-4af3-a2db-34ed-802207c26320",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "19f6125e-da0c-2b3a-ff53-a517df4a959e",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// Whatever the light does not come through becomes one black shape.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb), b = c * 0.2;\n  for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; b += float3(src.eval(at + float2(cos(a), sin(a)) * 5.0 * u).rgb) * 0.1; }\n  // purple smoke is blue; the shirt print is red\n  float v = pow(max(b.b, 0.0), 0.4545);\n  float open = smoothstep(0.17, 0.33, v);\n  return half4(half3(c * mix(0.05, 1.0, open)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "a11998df-d428-0b8c-f978-fe71a38145dc",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Temperature": 0,
+            "Tint": 0,
+            "Exposure": 0.25,
+            "Contrast": 16,
+            "ContrastPivot": 0.2,
+            "Saturation": 6,
+            "Vibrance": 0,
+            "Hue": 0,
+            "LowRange": 40,
+            "HighRange": 60,
+            "Shadows": "0, 0, 0",
+            "Midtones": "0, 0, 0",
+            "Highlights": "0, 0, 0",
+            "Lift": "0, 0, 0",
+            "Gamma": "1, 1, 1",
+            "Gain": "1, 1, 1",
+            "Offset": "0, 0, 0",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:ColorGrading"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,101 @@
+{
+  "Start": 3175200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1481760000,
+  "ZIndex": 1,
+  "AccentColor": "#ffa062d7",
+  "IsEnabled": true,
+  "MatteSourceKind": 0,
+  "MatteSourceZIndex": 6,
+  "MatteMode": 2,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "a28b6406-c3ed-6d55-d524-90a44763b6a7",
+  "Name": "影になれ 煙に映す文字",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "c4cb1705-3c71-1579-2294-9470ff7e99aa",
+      "Name": "影になれ 煙に映す文字",
+      "Start": 3175200000,
+      "Duration": 1481760000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Count": 4,
+      "Clear": false,
+      "$type": "[Beutl.ProjectSystem]:PortalObject"
+    },
+    {
+      "IsEnabled": true,
+      "Id": "37dda6fd-a37c-9055-3fb5-259999d02f47",
+      "Name": "影になれ 煙に映す文字",
+      "Start": 3175200000,
+      "Duration": 1481760000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Children": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "849c1568-86a6-4280-a350-f33339211a63",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "57473dae-7fa1-0e50-46ad-b43231bee1b3",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "0f9328bc-a558-91cd-b8db-f3edc25bbe3b",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:LayerEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "df828bea-ba2b-b883-0a09-6d9d79a9f0b4",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Center": "50%, 39.999996%",
+            "Length": 22,
+            "Decay": 30,
+            "Intensity": 0.8,
+            "Threshold": 0.01,
+            "SoftKnee": 80,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:LightRays"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "dc7eec77-30cb-dce3-17a9-1bdf48fe12da",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Sigma": "1.3, 1.3",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Blur"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 12,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:DrawableGroup"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}
