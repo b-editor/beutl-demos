@@ -445,7 +445,9 @@ internal sealed class DemoEditor
         // An unset filter has no rows yet: + puts the first effect into a new group.
         await ClickAsync(view.FindControl<Button>("addButton")!, recorder);
         LibraryItemPickerFlyoutPresenter picker = Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>().Single();
-        // The picker opens below the panel's middle, so follow it down to its tiles and buttons.
+        // A tile's tooltip belongs to a part of its template, so PointAtAsync does not hold it back.
+        ToolTip.SetServiceEnabled(picker, false);
+        // The picker opens below the panel's middle, so follow it down to its tiles.
         _cameraTarget = CenterOf(picker);
         // Effects open as thumbnail tiles by default since Beutl 2.0.0-preview.12; use whichever view the picker shows.
         var list = picker.GetVisualDescendants().OfType<ListBox>()
@@ -493,12 +495,10 @@ internal sealed class DemoEditor
         }
         await WaitForThumbnailsAsync(list);
         await recorder.HoldAsync(0.8);
-        await ClickAsync(item, recorder);
-        Assert.That(picker.SelectedItem?.UserData,
-            Is.InstanceOf<SingleTypeLibraryItem>().And.Property(nameof(SingleTypeLibraryItem.ImplementationType)).EqualTo(typeof(Clipping)));
+        // The click on the tile adds the effect and closes the picker, so the still is of the tile under the pointer.
+        await PointAtAsync(item, recorder);
         await recorder.CheckpointAsync("effect-picker");
-        Button accept = picker.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "AcceptButton");
-        await ClickAsync(accept, recorder);
+        await ClickAsync(item, recorder);
         HeadlessTestHelpers.Settle();
         Assert.That(filter.Value.Value, Is.InstanceOf<FilterEffectGroup>(), "+ must add Clipping inside an effect group.");
         ObjectRow child = view.GetVisualDescendants().OfType<ObjectRow>()

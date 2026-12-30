@@ -391,13 +391,6 @@ internal sealed class AgentFilm
             item["Name"] = NameOf(name);
             item["ZIndex"] = LayerOf(name, item["ZIndex"]!.GetValue<int>());
         }
-        // The session is of preview.24, where the space between letters was in pixels. Now it is a part of their size.
-        if (item["Spacing"] is JsonValue spacing && spacing.TryGetValue(out double pixels))
-        {
-            double size = item["Size"]?.GetValue<double>() ?? OpenedProject.Find<Graphics.Shapes.TextBlock>(element!).Size.Value;
-            item.Remove("Spacing");
-            item["LetterSpacing"] = pixels / size * 100;
-        }
         foreach ((string key, JsonNode? child) in item.ToArray())
         {
             if (child is JsonValue value && value.TryGetValue(out string? text) && text == "@SOUND")
