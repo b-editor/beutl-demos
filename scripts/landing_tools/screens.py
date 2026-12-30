@@ -60,7 +60,7 @@ def make_screens(web, languages, only, checkout, reuse):
                 for language in languages for name in names if name != "launch-drag"]
         for job in jobs:
             print("  " + job.result(), flush=True)
-    if "effects" in names:
+    if "effects" in names and "ja" in languages:
         save_entries(web)
     if "agent" in names:
         save_agent_pictures(web)
@@ -328,12 +328,17 @@ def write_screen(screen, runs, path, view, playing, moving):
 
 def write_page_layout(web):
     """How large the screens are and where things are on them, which the page needs before it has loaded one."""
-    result, parts = {}, {}
+    file = web / "apps/web/src/components/landing/screen-layout.json"
+    # What was not captured this time or before stays as it is.
+    result = json.loads(file.read_text()) if file.exists() else {}
+    result, parts = {name: value for name, value in result.items() if name in {*WANTED, "parts", "nodes"}}, {}
     for name in WANTED:
         path = CAPTURES / f"ja/{name}.layout.json"
-        if name == "launch-drag" or not (web / f"apps/web/public/img/landing/ui/ja/{name}.svg").exists() and name != "launch":
+        if name == "launch-drag":
             continue
         if (is_editor(name) or WANTED[name].get("kind") == "agent") and "view" not in WANTED[name]:
+            if not path.exists():
+                continue
             layout = Layout(path)
             window = layout.one("EditView")
             result[name] = {"width": window.width, "height": window.height, "picture": box_and_size(layout.one("BitmapView").box)}
@@ -341,14 +346,16 @@ def write_page_layout(web):
                 result[name]["panels"] = {panel: box_and_size(area) for panel, area in find_areas(layout).items()}
             continue
         for svg in sorted((web / "apps/web/public/img/landing/ui").glob(f"*/{name}.svg")):
-            with open(svg) as file:
-                view = [float(value) for value in re.search(r'viewBox="([^"]+)"', file.read(300))[1].split()]
+            with open(svg) as start:
+                view = [float(value) for value in re.search(r'viewBox="([^"]+)"', start.read(300))[1].split()]
             parts.setdefault(name, {})[svg.parent.name] = [int(value) if value == int(value) else value for value in view]
     # Most parts are the same in every language.
     result["parts"] = {name: next(iter(boxes.values())) if len({str(box) for box in boxes.values()}) == 1 else boxes for name, boxes in parts.items()}
     for name, control in (("waveform", "WaveformControl"), ("vectorscope", "VectorscopeControl")):
-        scope = Layout(CAPTURES / f"ja/{name}.layout.json").one(control)
-        margin = 32
+        path = CAPTURES / f"ja/{name}.layout.json"
+        if not path.exists():
+            continue
+        scope, margin = Layout(path).one(control), 32
         plot = [scope.left + margin, scope.top, scope.width - margin, scope.height - margin]
         if name == "vectorscope":
             side = min(plot[2:])
@@ -356,9 +363,9 @@ def write_page_layout(web):
         result[name] = [round(value, 2) for value in plot]
     # The pictures on the nodes, in the order in which the film has them; see films.py. A title of two lines moves them.
     for name in ("nodes", "nodes-narrow"):
-        for language in parts[name]:
-            pictures = Layout(CAPTURES / f"{language}/{name}.layout.json").all("BitmapView")
-            result.setdefault("nodes", {}).setdefault(name, {})[language] = [box_and_size(view.box) for view in pictures]
+        for path in sorted(CAPTURES.glob(f"*/{name}.layout.json")):
+            pictures = [box_and_size(view.box) for view in Layout(path).all("BitmapView")]
+            result.setdefault("nodes", {}).setdefault(name, {})[path.parent.name] = pictures
     # A box takes one line, not four.
     text = re.sub(r"\[\s+([\d.,\s-]+?)\s+\]", lambda box: f"[{' '.join(box[1].split())}]", json.dumps(result, indent=2))
-    (web / "apps/web/src/components/landing/screen-layout.json").write_text(text + "\n")
+    file.write_text(text + "\n")

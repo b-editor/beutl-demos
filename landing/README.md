@@ -15,7 +15,8 @@ And after a change to a project, this renders the films and encodes them:
 python3 scripts/landing.py films --web /path/to/beutl-web
 ```
 
-The screens take about 40 minutes and the films 15, without any input. Both
+The screens take about 40 minutes and the films 15, without any input. The first run
+of `screens` takes longer, because it also renders the films that the reel is cut from. Both
 replace the files in the beutl-web checkout and commit nothing. Look at the pages
 before you commit them there. Open a project of `works/` in Beutl to edit it; run
 `scripts/landing.py media` first, which fetches the footage it uses.

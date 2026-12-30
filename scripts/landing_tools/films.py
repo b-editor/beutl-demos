@@ -28,7 +28,9 @@ def make_films(web, only, checkout, reuse):
     films = {name: film for name, film in films.items() if name in names}
     stills = {name: still for name, still in stills.items() if name in names}
     if not reuse:
-        render(checkout, films, stills, plan["renders"])
+        # The rocket in the smoke is taken from the sky.
+        sky = {"layer-sky": plan["stills"]["layer-sky"]} if "layer-smoke" in stills else {}
+        render(checkout, films, stills | sky, plan["renders"])
 
     pictures = web / "apps/web/public/img/landing"
     videos = web / "apps/web/public/film"
@@ -45,6 +47,15 @@ def make_films(web, only, checkout, reuse):
     if "map" in names:
         save_map(pictures / "map")
     write_sizes(web, videos)
+
+
+def prepare_sources(checkout, works):
+    """The reel is cut from other films, so its screen shows nothing without them. Renders those that are missing."""
+    options = json.loads((LANDING / "films.json").read_text())["renders"]
+    missing = sorted({name for work in works for name in options.get(work, {}).get("after", []) if not (MEDIA / f"films/{name}.mp4").exists()})
+    if missing:
+        print(f"  Rendering first what the reel is cut from: {', '.join(missing)}", flush=True)
+        render(checkout, {name: {"work": name} for name in missing}, {}, options)
 
 
 def render(checkout, films, stills, options):

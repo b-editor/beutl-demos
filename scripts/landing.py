@@ -40,6 +40,8 @@ def main():
     media.prepare_media()
     checkout = beutl.prepare_checkout(args.revision, args.source)
     if args.command == "screens":
+        if not args.reuse:
+            films.prepare_sources(checkout, {screens.WANTED.get(name, {}).get("work") for name in args.only or screens.WANTED})
         screens.make_screens(args.web, args.languages, args.only, checkout, args.reuse)
     else:
         films.make_films(args.web, args.only, checkout, args.reuse)
