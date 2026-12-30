@@ -1,0 +1,24 @@
+{
+  "FrameSize": "1920, 1080",
+  "FrameRate": "24",
+  "SampleRate": 48000,
+  "ChannelLayout": 1,
+  "Bpm": 120,
+  "BeatSubdivisions": 4,
+  "BeatOffset": 0,
+  "Start": 0,
+  "Duration": 2822400000,
+  "MasterVolume": 100,
+  "Layers": [],
+  "Id": "fc993c26-4ea6-4051-a883-3ca53211f5eb",
+  "Name": "light",
+  "Width": 1920,
+  "Height": 1080,
+  "Groups": [],
+  "Markers": [],
+  "Elements": {
+    "Include": "**/*.belm"
+  },
+  "$type": "[Beutl.ProjectSystem]:Scene",
+  "minAppVersion": "2.0.0-preview.22"
+}

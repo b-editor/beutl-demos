@@ -1,0 +1,113 @@
+{
+  "Start": 5397840000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 2610720000,
+  "ZIndex": 7,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "f78afee9-c8c1-c56c-ea5f-a10c2983c0fb",
+  "Name": "日付",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "ba0fa771-1cf2-11a5-d824-544112ff39d7",
+      "Name": "日付",
+      "Start": 5397840000,
+      "Duration": 2610720000,
+      "ZIndex": 7,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "eb4c4691-9926-a319-aea1-e8e04af52dbb",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "fdbf5ef2-d12a-5ffd-dab1-2015d60087cf",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 92,
+              "KeyTime": 352800000,
+              "Id": "292eabf6-1313-335d-afee-64607dc97c63",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseOut",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Size": 27,
+      "FontFamily": "Zen Kaku Gothic New",
+      "FontStyle": 0,
+      "FontWeight": 500,
+      "Spacing": 3,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "2026年4月1日　18時35分　ケネディ宇宙センター",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "c9800d7b-a4e8-d54e-ca93-73e64a56975e",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#fffff4e6",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "ae819d46-9ab2-86ad-a445-983926ca5e38",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "e0e06573-0b11-cb5d-1f2c-e11f49be13c6",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 505,
+            "Y": 478,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "a0db233c-3197-4ca7-a5bf-0b4cfecf59f7",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

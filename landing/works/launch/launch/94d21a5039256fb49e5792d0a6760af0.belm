@@ -1,0 +1,141 @@
+{
+  "Start": 4339440000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 3669120000,
+  "ZIndex": 2,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "94d21a50-3925-6fb4-9e57-92d0a6760af0",
+  "Name": "月",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "fb53f292-d2df-4f16-dcfb-f9c5bcaf79bc",
+      "Name": "月",
+      "Start": 4339440000,
+      "Duration": 3669120000,
+      "ZIndex": 2,
+      "Animations": {},
+      "Expressions": {},
+      "Size": 690,
+      "FontFamily": "Zen Old Mincho",
+      "FontStyle": 0,
+      "FontWeight": 900,
+      "LetterSpacing": 0,
+      "LineSpacing": 100,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Wrapping": 0,
+      "BoxWidth": 1728,
+      "BoxHeight": 972,
+      "MaxLines": 2,
+      "FontVariations": [],
+      "FontFeatures": {},
+      "Text": "月",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "721e08a5-bef5-ff83-2d73-e87260f30214",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "White",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "54ec2124-271a-b8fa-17a6-99e6f8e55d89",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "e93201d1-10d8-07e8-7464-01dd61c59ca2",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "a330afa8-a742-2313-0d59-481a9c3c8baf",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 103,
+                    "KeyTime": 0,
+                    "Id": "017ac927-bd47-76e6-fd0d-80a8ed5ffaf1",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 108,
+                    "KeyTime": 3669120000,
+                    "Id": "cfde49f8-f7dc-0244-92d4-be5309d126af",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "022cce10-f954-2e33-8d25-0cb817d8bca7",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -452,
+            "Y": -172,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "79371cc9-315c-54b7-23a4-3383b256fbc2",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "552dcc19-f830-998e-b274-3b00f25c11aa",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Sigma": "0.9, 0.9",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Blur"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.25"
+}

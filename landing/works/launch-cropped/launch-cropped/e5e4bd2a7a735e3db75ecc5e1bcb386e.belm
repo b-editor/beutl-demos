@@ -1,0 +1,113 @@
+{
+  "Start": 4339440000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 3669120000,
+  "ZIndex": 5,
+  "AccentColor": "#ff75d1d8",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "e5e4bd2a-7a73-5e3d-b75e-cc5e1bcb386e",
+  "Name": "塔の形（マット）",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "82eaf396-cea8-14c5-5d56-b83645e1e758",
+      "Name": "塔の形（マット）",
+      "Start": 4339440000,
+      "Duration": 3669120000,
+      "ZIndex": 5,
+      "Animations": {},
+      "Expressions": {},
+      "Source": "../../../media/footage/clean.png",
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "be74e624-df3d-5886-e3be-fe2a382a3689",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "c73141c5-fa0c-1f24-666b-359eabd4dbb1",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "98129c31-5a54-34f8-e48f-0d3cd682bfae",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 103,
+                    "KeyTime": 0,
+                    "Id": "a13bcc8c-0f71-d726-055c-53ead629d3d2",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 108,
+                    "KeyTime": 3669120000,
+                    "Id": "8e48fe05-e4ce-daf9-3ef3-3ba88e945d1e",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "88681fa5-c6bb-5c1e-638b-302e5d337558",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 0,
+            "Y": 14,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "df17634f-9c4b-23a3-87db-9513736c9a75",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "3a19dbce-02fe-a604-c20c-4cd60920b442",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// Sky key: the sky is the only thing in the shot that is bluer than it is red.\nuniform shader src;\nuniform float2 iResolution;\n\nfloat diff(float2 at) {\n  float3 c = pow(max(float3(src.eval(at).rgb), 0.0), float3(0.4545));\n  return (c.b - c.r) / (c.r + c.g + c.b + 0.05);\n}\n\nhalf4 main(float2 at) {\n  half4 c = src.eval(at);\n  float px = iResolution.x / 1920.0;\n  // a small average keeps the compression noise of the sky out of the matte\n  float d = diff(at) * 0.36 + (diff(at + float2(px, 0)) + diff(at - float2(px, 0)) + diff(at + float2(0, px)) + diff(at - float2(0, px))) * 0.16;\n  float sky = smoothstep(0.030, 0.072, d);\n  // everything below the tree line is ground, whatever its color\n  sky *= 1.0 - smoothstep(0.855, 0.875, at.y / iResolution.y);\n  float a = 1.0 - sky;\n  // take the blue spill out of thin smoke and the lattice of the towers\n  float3 k = float3(c.rgb);\n  k.b = min(k.b, mix(k.b, max(k.r, k.g) * 1.02, sky));\n  return half4(half3(k * a), a);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceImage"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

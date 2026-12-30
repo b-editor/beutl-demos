@@ -1,0 +1,128 @@
+{
+  "Start": 2257920000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 296352000,
+  "ZIndex": 20,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "d27556b6-4259-a25f-65fd-174674e7c851",
+  "Name": "地名「浅草」",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "48db143f-eb96-9902-dd71-6eaada8833ee",
+      "Name": "地名「浅草」",
+      "Start": 2257920000,
+      "Duration": 296352000,
+      "ZIndex": 20,
+      "Animations": {},
+      "Expressions": {},
+      "Size": 150,
+      "FontFamily": "Zen Kaku Gothic New",
+      "FontStyle": 0,
+      "FontWeight": 900,
+      "Spacing": 10,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "浅草",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "b8a91371-32d7-aace-6861-62a38c429923",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "White",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "5d0a0bf3-f916-c3e3-a610-4315d8f5f816",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "9003c44f-b39f-e01d-1cf2-245d4bd20608",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -700,
+            "Y": 265,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "19a78a63-f621-96df-0770-ba1058e2552c",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "c51e11c5-0c8d-5a97-16f0-ead76405bddd",
+            "Name": "",
+            "Animations": {
+              "Bottom": {
+                "UseGlobalClock": false,
+                "Id": "c9940262-207e-9e93-0f2c-b61ef2606281",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 230,
+                    "KeyTime": 0,
+                    "Id": "05fa4e8a-36ef-8418-d482-e5daab5c68a1",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 197568000,
+                    "Id": "7fd6f110-3639-4365-4db5-dd3c6abb9f31",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:ExponentialEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Left": 0,
+            "Top": 0,
+            "Right": 0,
+            "Bottom": 0,
+            "AutoCenter": false,
+            "AutoClip": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Clipping"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

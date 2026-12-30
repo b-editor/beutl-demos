@@ -1,0 +1,11 @@
+{
+  "Id": "30ccdbd2-1b24-4916-9cc0-0a58582aa50d",
+  "Name": "",
+  "items": [
+    "tokyo/tokyo.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

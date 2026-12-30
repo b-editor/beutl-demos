@@ -1,0 +1,11 @@
+{
+  "Id": "6a647517-d034-4903-9ece-995a761ddd97",
+  "Name": "",
+  "items": [
+    "print/print.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

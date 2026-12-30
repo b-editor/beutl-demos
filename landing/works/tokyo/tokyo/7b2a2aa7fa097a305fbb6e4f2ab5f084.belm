@@ -1,0 +1,59 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1411200000,
+  "ZIndex": 1,
+  "AccentColor": "#ff76d082",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "7b2a2aa7-fa09-7a30-5fbb-6e4f2ab5f084",
+  "Name": "時刻",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "fcd966d9-80e6-70a7-26ba-113684129024",
+      "Name": "時刻",
+      "Start": 0,
+      "Duration": 1411200000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Script": "// 17:00 から 24:00 まで、映像の空と同じ速さで進む\nfloat p = Clamp(Time / 1.62f, 0f, 1f);\np = Pow(p, 2.6f);\nint m = (int)(p * 420f);\nCanvas.SetFont(\"Barlow Condensed\", 760, FontWeight.SemiBold);\nCanvas.TextAlign = CanvasTextAlign.Center;\nCanvas.FillStyle = Colors.White;\nCanvas.FillText($\"{17 + m / 60:00}\", 560, 800);\nCanvas.FillText($\"{m % 60:00}\", 1360, 800);\nCanvas.FillRect(944, 420, 32, 32);\nCanvas.FillRect(944, 660, 32, 32);\n",
+      "Width": 1920,
+      "Height": 1080,
+      "Parameters": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "3f42aad9-665e-4e9b-b842-f432dbb10b68",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "589eb3ae-9484-4b7d-bf62-b1252e5fe426",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 15,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:CSharpScriptDrawable"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

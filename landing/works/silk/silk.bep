@@ -1,0 +1,11 @@
+{
+  "Id": "182f6d88-c909-446c-8cb1-6fe81fb05445",
+  "Name": "",
+  "items": [
+    "silk/silk.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

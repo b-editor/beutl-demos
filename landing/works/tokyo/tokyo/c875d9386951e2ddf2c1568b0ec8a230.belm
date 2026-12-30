@@ -1,0 +1,237 @@
+{
+  "Start": 1495872000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 2032128000,
+  "ZIndex": 7,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "c875d938-6951-e2dd-f2c1-568b0ec8a230",
+  "Name": "窓 渋谷",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "9d154ceb-ab18-65ec-2917-df59dd5d5e05",
+      "Name": "窓 渋谷",
+      "Start": 1495872000,
+      "Duration": 2032128000,
+      "ZIndex": 7,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 1058400000,
+      "Speed": 170,
+      "Source": "../../../media/footage/4401b.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "94a13805-c71e-03ee-d3b8-e50071191540",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "6330219b-56e8-964e-ae8b-7f44518c329a",
+            "Name": "",
+            "Animations": {
+              "X": {
+                "UseGlobalClock": false,
+                "Id": "a944b33d-cb2f-2785-f181-e89a84d11552",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": -50,
+                    "KeyTime": 0,
+                    "Id": "df526663-0ca4-683e-764c-e5a02deddc37",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": -50,
+                    "KeyTime": 973728000,
+                    "Id": "9b2b373e-4c3d-7cfc-1ec2-82913dfedbc3",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 1270080000,
+                    "Id": "009fe279-53c0-373e-8ffa-7804b2635a17",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:QuarticEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              },
+              "Y": {
+                "UseGlobalClock": false,
+                "Id": "cb5a3fcf-6546-9d08-b6d2-55b660bbdb94",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": -1090,
+                    "KeyTime": 0,
+                    "Id": "8b3528c5-dcb0-b138-c948-e61ac8804ce0",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 296352000,
+                    "Id": "1da040d0-5955-93ff-e623-5614482e8fc5",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:ExponentialEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "X": 0,
+            "Y": 0,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "5f89378b-9774-07b4-b975-5a128b78df52",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "ffbb9117-af3c-1b55-acf8-96118e894760",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Temperature": 2,
+            "Tint": 0,
+            "Exposure": 0.12,
+            "Contrast": 9,
+            "ContrastPivot": 0.3,
+            "Saturation": 6,
+            "Vibrance": 0,
+            "Hue": 0,
+            "LowRange": 40,
+            "HighRange": 60,
+            "Shadows": "0, 0, 0",
+            "Midtones": "0, 0, 0",
+            "Highlights": "0, 0, 0",
+            "Lift": "0, 0, 0",
+            "Gamma": "1, 1, 1",
+            "Gain": "1, 1, 1",
+            "Offset": "0, 0, 0",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:ColorGrading"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "d27981b2-b386-b121-cb1d-0b9c106fe628",
+            "Name": "",
+            "Animations": {
+              "Left": {
+                "UseGlobalClock": false,
+                "Id": "c9de3966-35be-44ce-4150-f28bd152d750",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 818,
+                    "KeyTime": 0,
+                    "Id": "6f93278b-40d1-a2d5-88e1-161d98183ee6",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 818,
+                    "KeyTime": 973728000,
+                    "Id": "6294df30-3b5c-9915-0574-cc65171a0063",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 1270080000,
+                    "Id": "d7297ab6-2276-75d8-20be-5eeeeb1b9298",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:QuarticEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              },
+              "Right": {
+                "UseGlobalClock": false,
+                "Id": "a902304d-7e97-27b4-f407-f4842988ed7d",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 718,
+                    "KeyTime": 0,
+                    "Id": "81f5c155-8b5a-8d92-08e6-8e16d55d1d2a",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 718,
+                    "KeyTime": 973728000,
+                    "Id": "aeab5d72-0ef1-d092-d961-dfd9319c9a7b",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 1270080000,
+                    "Id": "9a30bba8-abc5-3bbf-3c48-73eaec085da5",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:QuarticEaseInOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Left": 0,
+            "Top": 0,
+            "Right": 0,
+            "Bottom": 0,
+            "AutoCenter": false,
+            "AutoClip": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Clipping"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

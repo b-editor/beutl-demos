@@ -1,0 +1,213 @@
+{
+  "Start": 2010960000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1411200000,
+  "ZIndex": 1,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "15ca1d88-0a49-7c7f-9dc7-c79a69c21278",
+  "Name": "ことば 2",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "8c8089b9-fbe7-f993-692a-46ba05cf8c1b",
+      "Name": "ことば 2",
+      "Start": 2010960000,
+      "Duration": 1411200000,
+      "ZIndex": 1,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "8099fd90-dea8-b4e0-b67c-e3eecf413c74",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 100,
+              "KeyTime": 0,
+              "Id": "42c2a23c-2369-4fda-1783-e53298e55106",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 1213632000,
+              "Id": "ec64f962-db1d-ef62-8357-4864554b96af",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 0,
+              "KeyTime": 1382976000,
+              "Id": "8aec2ae5-378c-be67-1ccb-f7c2a98ff123",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseIn",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Size": 48,
+      "FontFamily": "Zen Old Mincho",
+      "FontStyle": 0,
+      "FontWeight": 500,
+      "Spacing": 6.72,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": true,
+      "Text": "船は、四人を待っている。",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "1d9080e4-3b90-a6b4-60bc-6a07cfc802ce",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#fffff4e6",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "437e3cd0-4b46-c1c3-139e-6da0131a0b9e",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "b45edad9-726e-19fa-55ae-74101986b9e6",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -498,
+            "Y": 258,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "c6968e1c-01a0-a117-5d01-afc11bed7e60",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "b9927018-66b1-7488-160b-156b4c37c489",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Delay": 45,
+            "DelayMode": 0,
+            "Unit": 0,
+            "Order": 0,
+            "RandomSeed": 0,
+            "Effect": {
+              "IsEnabled": true,
+              "Id": "ddc7aabb-fe2f-0533-cf95-50ebca6e6a2a",
+              "Name": "",
+              "Animations": {},
+              "Expressions": {},
+              "Children": [
+                {
+                  "IsEnabled": true,
+                  "Id": "115b0e05-05e6-74ad-5d2b-ff707f44e2df",
+                  "Name": "",
+                  "Animations": {
+                    "Opacity": {
+                      "UseGlobalClock": false,
+                      "Id": "361015f6-382a-316f-08d9-980d7d8f1d88",
+                      "Name": "",
+                      "KeyFrames": [
+                        {
+                          "Value": 0,
+                          "KeyTime": 0,
+                          "Id": "90167417-59f7-784f-85af-20e15e17e81d",
+                          "Name": "",
+                          "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                        },
+                        {
+                          "Value": 100,
+                          "KeyTime": 268128000,
+                          "Id": "a8176695-7c15-4b7a-63fc-e47d6da9a834",
+                          "Name": "",
+                          "Easing": "[Beutl.Engine]Beutl.Animation.Easings:SineEaseOut",
+                          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                        }
+                      ],
+                      "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+                    }
+                  },
+                  "Expressions": {},
+                  "Opacity": 100,
+                  "$type": "[Beutl.Engine]Beutl.Graphics.Effects:OpacityEffect"
+                },
+                {
+                  "IsEnabled": true,
+                  "Id": "1124ab29-8784-8808-608c-bfc033c3ffe0",
+                  "Name": "",
+                  "Animations": {
+                    "Sigma": {
+                      "UseGlobalClock": false,
+                      "Id": "7139fd36-30c8-b491-f8a5-711a404bfc75",
+                      "Name": "",
+                      "KeyFrames": [
+                        {
+                          "Value": "9, 9",
+                          "KeyTime": 0,
+                          "Id": "1bd7ae6f-6beb-32fe-ca70-988f62226704",
+                          "Name": "",
+                          "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[Beutl.Engine]Beutl.Graphics:Size>"
+                        },
+                        {
+                          "Value": "0, 0",
+                          "KeyTime": 317520000,
+                          "Id": "7e2f41fe-1242-8109-fb76-dc5d35028712",
+                          "Name": "",
+                          "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[Beutl.Engine]Beutl.Graphics:Size>"
+                        }
+                      ],
+                      "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[Beutl.Engine]Beutl.Graphics:Size>"
+                    }
+                  },
+                  "Expressions": {},
+                  "Sigma": "0, 0",
+                  "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Blur"
+                }
+              ],
+              "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+            },
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:DelayAnimationEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

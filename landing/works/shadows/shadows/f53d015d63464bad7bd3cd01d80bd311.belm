@@ -1,0 +1,174 @@
+{
+  "Start": 529200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1234800000,
+  "ZIndex": 20,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "f53d015d-6346-4bad-7bd3-cd01d80bd311",
+  "Name": "踊るほど、（黄）",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "05c365ca-7cc2-ac34-b30e-840302926fa4",
+      "Name": "踊るほど、（黄）",
+      "Start": 529200000,
+      "Duration": 1234800000,
+      "ZIndex": 20,
+      "Animations": {
+        "Opacity": {
+          "UseGlobalClock": false,
+          "Id": "3441b5d8-449d-1862-e1d9-d097e78a85fc",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "8896d2ea-0b41-5656-5892-e611d4c8fe2a",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 100,
+              "KeyTime": 35280000,
+              "Id": "acb469a7-b032-3482-e10b-37a1349ad7aa",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Size": 224,
+      "FontFamily": "Zen Kaku Gothic New",
+      "FontStyle": 0,
+      "FontWeight": 900,
+      "Spacing": 0,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "踊るほど、",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "f8e1fa0d-48ff-034d-7ed8-9964cea90e1a",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#ffffcf00",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "3f237de2-f53c-7f52-0705-7e8c1906328d",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "92f385cb-4ce2-f659-7789-53edfd339cce",
+            "Name": "",
+            "Animations": {
+              "X": {
+                "UseGlobalClock": false,
+                "Id": "5e29ed20-86ce-3ee0-1d0a-db8644604c61",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": -420,
+                    "KeyTime": 0,
+                    "Id": "005d4280-aaad-f6e7-739c-c559522959a6",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": -330,
+                    "KeyTime": 423360000,
+                    "Id": "3108fba8-7509-41d6-d09a-82f41edb4e00",
+                    "Name": "",
+                    "Easing": {
+                      "Mass": 1,
+                      "Stiffness": 260,
+                      "Damping": 17,
+                      "InitialVelocity": 0,
+                      "$type": "[Beutl.Engine]Beutl.Animation.Easings:SpringEasing"
+                    },
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              },
+              "Y": {
+                "UseGlobalClock": false,
+                "Id": "4be2916e-83ad-7d00-cb09-12d98c59cd4f",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 366,
+                    "KeyTime": 0,
+                    "Id": "593f095b-f47b-47c3-e1ff-15be257eebe9",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 366,
+                    "KeyTime": 423360000,
+                    "Id": "d54c131c-bc74-8c5a-5182-bf825139d434",
+                    "Name": "",
+                    "Easing": {
+                      "Mass": 1,
+                      "Stiffness": 260,
+                      "Damping": 17,
+                      "InitialVelocity": 0,
+                      "$type": "[Beutl.Engine]Beutl.Animation.Easings:SpringEasing"
+                    },
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "X": 0,
+            "Y": 0,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "3d0fea4c-0db1-46c5-9f2c-1687b4a30e5d",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 24,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

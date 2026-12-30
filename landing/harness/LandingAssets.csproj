@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- scripts/landing.py copies this folder to tests/LandingAssets of the pinned Beutl checkout. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Beutl.LandingAssets</RootNamespace>
+    <!-- Beutl opens its internals to its own UI tests, which use the app as this does. -->
+    <AssemblyName>Beutl.HeadlessUITests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Skia" />
+    <ProjectReference Include="../../src/Beutl/Beutl.csproj" />
+    <ProjectReference Include="../Beutl.Testing.Headless/Beutl.Testing.Headless.csproj" />
+  </ItemGroup>
+
+</Project>

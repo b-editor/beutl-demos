@@ -1,0 +1,11 @@
+{
+  "Id": "bf33e70a-c92f-4203-8bf1-41ddbb756670",
+  "Name": "",
+  "items": [
+    "watch/watch.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

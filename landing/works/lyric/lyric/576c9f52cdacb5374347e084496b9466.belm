@@ -1,0 +1,121 @@
+{
+  "Start": 1411200000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1058400000,
+  "ZIndex": 7,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "576c9f52-cdac-b537-4347-e084496b9466",
+  "Name": "止まらない 煙の濃さ（マット）",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "0773bc9f-930d-f7d8-d31e-f3d6da35f152",
+      "Name": "止まらない 煙の濃さ（マット）",
+      "Start": 1411200000,
+      "Duration": 1058400000,
+      "ZIndex": 7,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 1023120000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33903.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "bf5197ef-8a1b-80ba-3a03-c218270a71d7",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "3e20076a-deda-0f51-6a26-849c7a25ba97",
+            "Name": "",
+            "Animations": {
+              "Scale": {
+                "UseGlobalClock": false,
+                "Id": "a577aaa3-08a8-557d-1f4c-76cac2665aa7",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 122,
+                    "KeyTime": 0,
+                    "Id": "48fecdcf-48b1-f225-9b14-af2a1d26dbcc",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 112,
+                    "KeyTime": 1058400000,
+                    "Id": "15568531-c541-207f-b1ff-e89bc505d2a5",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:CubicEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Scale": 100,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "9473f996-32be-971d-3699-e2ac5a2bbadf",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -40,
+            "Y": 40,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "199c5781-a084-f4ca-53b8-b4c1502b1537",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "ecaca8e7-fe13-f941-4118-33a8cdb54447",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// How much smoke there is to catch the light: bright where it hangs, black where the dancer and the shadows are.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb) * 0.4;\n  for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; c += float3(src.eval(at + float2(cos(a), sin(a)) * 2.0 * u).rgb) * 0.1; }\n  float v = pow(max(max(c.r, c.b), 0.0), 0.4545);\n  float d = smoothstep(0.27, 0.60, v);\n  return half4(half3(d * mix(0.55, 1.0, v)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,69 @@
+{
+  "Start": 3880800000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1834560000,
+  "ZIndex": 1,
+  "AccentColor": "#ffa062d7",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "e50cd9f6-cada-497b-f376-65291dece693",
+  "Name": "字の形",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "72008dfe-8383-a3e0-d3b6-75888c7524ba",
+      "Name": "字の形",
+      "Start": 3880800000,
+      "Duration": 1834560000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Count": 2,
+      "Clear": false,
+      "$type": "[Beutl.ProjectSystem]:PortalObject"
+    },
+    {
+      "IsEnabled": true,
+      "Id": "6e10f38f-c70c-c530-6920-7a7ea44b2899",
+      "Name": "字の形",
+      "Start": 3880800000,
+      "Duration": 1834560000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Children": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "bf0674bd-d36e-4432-9407-c433b4509d18",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "a808d084-5763-4905-ba06-9137fca27de4",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:DrawableGroup"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

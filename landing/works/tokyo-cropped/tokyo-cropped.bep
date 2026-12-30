@@ -1,0 +1,11 @@
+{
+  "Id": "ff911460-85d3-4270-84aa-0df9dab36949",
+  "Name": "",
+  "items": [
+    "tokyo-cropped/tokyo-cropped.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

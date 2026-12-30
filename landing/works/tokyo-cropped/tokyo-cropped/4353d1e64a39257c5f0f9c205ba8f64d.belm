@@ -1,0 +1,70 @@
+{
+  "Start": 3880800000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1834560000,
+  "ZIndex": 0,
+  "AccentColor": "#ffc9ba6f",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "4353d1e6-4a39-257c-5f0f-9c205ba8f64d",
+  "Name": "朱の地",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "14064a28-f966-86a5-44ea-59fa19c0b8ba",
+      "Name": "朱の地",
+      "Start": 3880800000,
+      "Duration": 1834560000,
+      "ZIndex": 0,
+      "Animations": {},
+      "Expressions": {},
+      "Width": 1920,
+      "Height": 1080,
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "709477a5-5aef-20d7-d7b6-9d34c4ba429d",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#ffe5391f",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "f180bff4-7e1a-4540-9c56-976320a47a20",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "891a1d4c-1650-4807-ac66-e5eb8a8ab749",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:RectShape"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

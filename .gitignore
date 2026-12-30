@@ -3,3 +3,6 @@ captures/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Fetched and rendered by scripts/landing.py
+landing/media/

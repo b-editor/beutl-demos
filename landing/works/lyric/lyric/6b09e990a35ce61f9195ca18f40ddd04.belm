@@ -1,0 +1,96 @@
+{
+  "Start": 2646000000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 176400000,
+  "ZIndex": 3,
+  "AccentColor": "#ff77d383",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": false,
+  "IsLocked": false,
+  "Id": "6b09e990-a35c-e61f-9195-ca18f40ddd04",
+  "Name": "に 連打 煙の濃さ（マット）",
+  "Objects": [
+    {
+      "TransferInterpretation": 0,
+      "DeinterlaceMode": 0,
+      "DeinterlaceFieldOrder": 0,
+      "DeinterlaceMethod": 0,
+      "DeinterlaceFrameRateMode": 0,
+      "IsEnabled": true,
+      "Id": "a22e7dcf-e37d-a4fa-4c77-329c9777ab4f",
+      "Name": "に 連打 煙の濃さ（マット）",
+      "Start": 2646000000,
+      "Duration": 176400000,
+      "ZIndex": 3,
+      "Animations": {},
+      "Expressions": {},
+      "OffsetPosition": 2328480000,
+      "Speed": 125,
+      "Source": "../../../media/footage/33899.mp4",
+      "IsLoop": false,
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "903a4ecf-9440-9974-4ebb-d31ef0419bc8",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "d741d291-91e9-7218-b297-a877b55478c1",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Scale": 190,
+            "ScaleX": 100,
+            "ScaleY": 100,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:ScaleTransform"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "4c89b6c4-9b02-381e-e0a1-1952a53df066",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": 0,
+            "Y": 60,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "d1fb3140-1868-1296-a2a2-87bd5b26a54f",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "ec82537f-8cd9-3c5c-03db-152ce426f374",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Script": "// How much smoke there is to catch the light: bright where it hangs, black where the dancer and the shadows are.\nuniform shader src;\nuniform float2 iResolution;\nhalf4 main(float2 at) {\n  float u = iResolution.x / 1920.0;\n  float3 c = float3(src.eval(at).rgb) * 0.4;\n  for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; c += float3(src.eval(at + float2(cos(a), sin(a)) * 2.0 * u).rgb) * 0.1; }\n  float v = pow(max(max(c.r, c.b), 0.0), 0.4545);\n  float d = smoothstep(0.27, 0.60, v);\n  return half4(half3(d * mix(0.55, 1.0, v)), 1.0);\n}\n",
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:SKSLScriptEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:SourceVideo"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

@@ -1,0 +1,24 @@
+{
+  "FrameSize": "1920, 1080",
+  "FrameRate": "24",
+  "SampleRate": 48000,
+  "ChannelLayout": 1,
+  "Bpm": 120,
+  "BeatSubdivisions": 4,
+  "BeatOffset": 0,
+  "Start": 0,
+  "Duration": 7338240000,
+  "MasterVolume": 100,
+  "Layers": [],
+  "Id": "3d016f7b-7015-4711-8ad2-0d861f32ee97",
+  "Name": "watch",
+  "Width": 1920,
+  "Height": 1080,
+  "Groups": [],
+  "Markers": [],
+  "Elements": {
+    "Include": "**/*.belm"
+  },
+  "$type": "[Beutl.ProjectSystem]:Scene",
+  "minAppVersion": "2.0.0-preview.22"
+}

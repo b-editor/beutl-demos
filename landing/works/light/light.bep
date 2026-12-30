@@ -1,0 +1,11 @@
+{
+  "Id": "dee8c714-61d2-4bfd-9542-9cacf05c7400",
+  "Name": "",
+  "items": [
+    "light/light.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

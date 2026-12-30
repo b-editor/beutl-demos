@@ -1,0 +1,201 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 16581600000,
+  "ZIndex": 2,
+  "AccentColor": "#ffcedf7a",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "d780ca15-0fdd-a90b-fbf7-a86d5629b1ee",
+  "Name": "音楽",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "21d8113c-4fd8-5b88-80d6-2b08186524f6",
+      "Name": "音楽",
+      "Start": 0,
+      "Duration": 16581600000,
+      "ZIndex": 2,
+      "Animations": {},
+      "Expressions": {},
+      "Source": "../../../media/reel.wav",
+      "ChannelMap": {
+        "Format": "Auto",
+        "Sources": []
+      },
+      "OffsetPosition": 0,
+      "Gain": 100,
+      "Pan": 0,
+      "SurroundPan": 0,
+      "CenterLevel": 0,
+      "LfeLevel": 0,
+      "Speed": 100,
+      "Effect": {
+        "IsEnabled": true,
+        "Id": "b0b6cceb-9e5f-2450-87dd-641e9c61739e",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "af6b1d1b-dfbf-d602-a81c-e01b6a2f2a44",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "BandCountOption": 10,
+            "Bands": [
+              {
+                "IsEnabled": true,
+                "Id": "3ef41d4c-b41a-0032-e738-d80b6afd2dcc",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 31,
+                "Gain": -6,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "1a5a6bb8-9dc4-25ea-5508-d354161da24e",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 62,
+                "Gain": 3.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "f9545d7e-bc16-86d6-7b96-e87b5b7c116d",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 125,
+                "Gain": 2,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "3fc4ddda-ce32-990a-8a38-be7fdadcd60f",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 250,
+                "Gain": -2.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "43978308-56f3-de52-84ff-8301bbbeaa01",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 500,
+                "Gain": -1.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "e5799b09-b871-34e9-bce9-9972a0912d42",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 1000,
+                "Gain": 0,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "af854f94-1589-da56-260b-b6d7a0e6cf14",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 2000,
+                "Gain": 1.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "43e979a6-3d1e-78b4-27c8-e8d2971963a5",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 4000,
+                "Gain": 2.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "20f34599-05e2-d73e-83da-a6b9f66c3c1c",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 8000,
+                "Gain": 3.5,
+                "Q": 1
+              },
+              {
+                "IsEnabled": true,
+                "Id": "85b413ba-2620-c60a-37f6-f8f5e1d159f3",
+                "Name": "",
+                "Animations": {},
+                "Expressions": {},
+                "FilterType": 4,
+                "Frequency": 16000,
+                "Gain": 2,
+                "Q": 1
+              }
+            ],
+            "$type": "[Beutl.Engine]Beutl.Audio.Effects:EqualizerEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "22c72b29-5e6d-2dd6-aed7-463b15d80299",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Threshold": -18,
+            "Ratio": 2.5,
+            "Attack": 10,
+            "Release": 100,
+            "Knee": 6,
+            "MakeupGain": 0,
+            "$type": "[Beutl.Engine]Beutl.Audio.Effects:CompressorEffect"
+          },
+          {
+            "IsEnabled": true,
+            "Id": "fe13c3cf-69ce-b58c-509d-0581234c5db7",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Threshold": -1,
+            "Release": 50,
+            "Lookahead": 0,
+            "MakeupGain": 0,
+            "$type": "[Beutl.Engine]Beutl.Audio.Effects:LimiterEffect"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Audio.Effects:AudioEffectGroup"
+      },
+      "$type": "[Beutl.Engine]Beutl.Audio:SourceSound"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

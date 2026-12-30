@@ -1,0 +1,72 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 7761600000,
+  "ZIndex": 1,
+  "AccentColor": "#ff76d082",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "df6ea071-6e43-6690-cd22-83999a5efabe",
+  "Name": "開花した地点",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "4271267d-4d68-6a33-4df3-b3856bbc1ef8",
+      "Name": "開花した地点",
+      "Start": 0,
+      "Duration": 7761600000,
+      "ZIndex": 1,
+      "Animations": {},
+      "Expressions": {},
+      "Script": "// 観測地点の名前と開花日。カメラの動きはシェーダと同じ式で計算し、地図の上の位置に重ねる\nfloat[,] P = { { -330f, 960f, 440f }, { -90f, 1000f, 440f }, { 290f, 1120f, 440f }, { 760f, 1440f, 430f }, { 1330f, 1880f, 430f }, { 1960f, 2060f, 430f }, { 2650f, 1880f, 440f }, { 3250f, 1680f, 500f }, { 3330f, 1960f, 820f }, { 2980f, 2720f, 1420f }, { 2790f, 3060f, 1760f }, { 2755f, 3110f, 1810f }, { 2750f, 3125f, 1825f }, { 2750f, 3130f, 1830f }, { 2750f, 3130f, 1830f } };\nfloat[,] G = { { 700f, 720f, 0f }, { 900f, 770f, 0f }, { 1260f, 850f, 0f }, { 1800f, 1060f, 0f }, { 2350f, 1260f, 0f }, { 2960f, 1300f, 0f }, { 3600f, 1150f, 0f }, { 4150f, 980f, 0f }, { 3980f, 980f, 0f }, { 3060f, 1010f, 0f }, { 2730f, 1040f, 0f }, { 2690f, 1050f, 0f }, { 2690f, 1050f, 0f }, { 2690f, 1050f, 0f }, { 2690f, 1050f, 0f } };\nfloat[] Way(float[,] k, float t)\n{\n    var a = new float[3]; float s = t + 1f;\n    for (int i = 0; i < k.GetLength(0); i++)\n    {\n        float x = Abs(s - i), w = x < 1f ? 2f / 3f - x * x + 0.5f * x * x * x : x < 2f ? (2f - x) * (2f - x) * (2f - x) / 6f : 0f;\n        for (int j = 0; j < 3; j++) a[j] += w * k[i, j];\n    }\n    return a;\n}\nfloat Day(float t)\n{\n    float d = 13.0f;\n    d = Lerp(d, 14.4f, Clamp((t - 0f) / 0.35f, 0f, 1f));\n    d = Lerp(d, 26.5f, Clamp((t - 0.35f) / 2.65f, 0f, 1f));\n    d = Lerp(d, 31.5f, Clamp((t - 3.0f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 40f, Clamp((t - 4.0f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 56f, Clamp((t - 5.0f) / 1.60f, 0f, 1f));\n    d = Lerp(d, 63.5f, Clamp((t - 6.6f) / 1.00f, 0f, 1f));\n    d = Lerp(d, 70f, Clamp((t - 7.6f) / 1.00f, 0f, 1f));\n    return d;\n}\nvar stations = new (string Name, float U, float V, float H, int Day, bool Fly, bool End)[] { (\"網走\", 5008.6f, 1133.9f, 32f, 63, true, false), (\"札幌\", 4402.0f, 746.6f, 21f, 48, true, true), (\"釧路\", 4756.0f, 1326.3f, 4f, 63, true, true), (\"函館\", 4018.4f, 845.7f, 38f, 48, true, false), (\"青森\", 3773.5f, 1010.8f, 4f, 43, true, true), (\"秋田\", 3422.5f, 1063.3f, 9f, 36, true, false), (\"仙台\", 3171.9f, 1440.8f, 40f, 30, true, true), (\"金沢\", 2258.5f, 905.7f, 9f, 28, true, true), (\"名古屋\", 1972.5f, 1182.0f, 34f, 16, true, true), (\"東京\", 2433.1f, 1621.2f, 25f, 18, true, true), (\"広島\", 1247.4f, 458.9f, 7f, 18, true, false), (\"大阪\", 1685.5f, 985.2f, 31f, 25, true, true), (\"高知\", 1193.9f, 783.6f, 6f, 15, true, true), (\"福岡\", 809.0f, 191.2f, 7f, 23, false, true), (\"鹿児島\", 382.6f, 517.5f, 2f, 26, false, true) };\nfloat[] o = Way(P, Time), g = Way(G, Time);\nfloat fx = g[0] - o[0], fy = g[1] - o[1], fz = g[2] - o[2], fl = Sqrt(fx * fx + fy * fy + fz * fz); fx /= fl; fy /= fl; fz /= fl;\nfloat rl = Sqrt(fx * fx + fy * fy), rx = -fy / rl, ry = fx / rl;                       // right\nfloat ux = -ry * fz, uy = rx * fz, uz = ry * fx - rx * fy;                              // up\nfloat today = Day(Time), wide = Clamp((Time - 7.6f) / 0.9f, 0f, 1f);\nCanvas.TextAlign = CanvasTextAlign.Left;\nforeach (var s in stations)\n{\n    float age = today - s.Day; if (age < 0f) continue;\n    float x = s.U - o[0], y = s.V - o[1], z = s.H / 3800f * 45.6f + 2f - o[2];\n    float depth = x * fx + y * fy + z * fz; if (depth < 60f) continue;\n    float sx = 960f + (x * rx + y * ry) / depth * 1.62f * 540f, sy = 540f - (x * ux + y * uy + z * uz) / depth * 1.62f * 540f;\n    float born = Clamp(age / 2.2f, 0f, 1f), rise = 1f - Pow(1f - born, 3f);\n    float a = born * Max((s.Fly ? 1f : 0f) * (1f - Clamp((Time - 7.0f) / 0.5f, 0f, 1f)), (s.End ? 1f : 0f) * wide);\n    a *= Clamp((sx + 40f) / 140f, 0f, 1f) * Max(wide, Clamp((2600f - depth) / 500f, 0f, 1f)); if (a <= 0.01f) continue;\n    float stem = 74f * rise;\n    Canvas.GlobalAlpha = a;\n    Canvas.StrokeStyle = Colors.White; Canvas.LineWidth = 2f;\n    Canvas.BeginPath(); Canvas.MoveTo(sx, sy - 5f); Canvas.LineTo(sx, sy - stem); Canvas.Stroke();\n    Canvas.FillStyle = Colors.White; Canvas.BeginPath(); Canvas.Arc(sx, sy, 5f, 0f, 6.2832f); Canvas.Fill();\n    float ring = Clamp(age / 5f, 0f, 1f);\n    if (ring < 1f) { Canvas.GlobalAlpha = a * (1f - ring); Canvas.BeginPath(); Canvas.Arc(sx, sy, 6f + 46f * ring, 0f, 6.2832f); Canvas.Stroke(); Canvas.GlobalAlpha = a; }\n    Canvas.SetFont(\"Zen Kaku Gothic New\", 34, FontWeight.Bold);\n    Canvas.FillText(s.Name, sx + 12f, sy - stem + 26f);\n    Canvas.SetFont(\"Barlow Condensed\", 32, FontWeight.Medium);\n    int m = s.Day < 31 ? 3 : s.Day < 61 ? 4 : 5, dd = s.Day < 31 ? s.Day + 1 : s.Day < 61 ? s.Day - 30 : s.Day - 60;\n    Canvas.FillText($\"{m}.{dd}\", sx + 13f, sy - stem + 58f);\n}\n",
+      "Width": 1920,
+      "Height": 1080,
+      "Parameters": [],
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "6a33d059-b07c-4196-9a0d-d965a2a0e6f7",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "8e329905-8573-dd9a-aff9-c4f745546089",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "edc215ff-6fd3-8aaf-ab05-5f2ce1b4878c",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Position": "0, 0",
+            "Sigma": "7, 7",
+            "Color": "Black",
+            "ShadowOnly": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:DropShadow"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics:CSharpScriptDrawable"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

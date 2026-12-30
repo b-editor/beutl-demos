@@ -1,0 +1,85 @@
+{
+  "Start": 7761600000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1764000000,
+  "ZIndex": 0,
+  "AccentColor": "#ffc9ba6f",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "f2bc6326-30dc-03ed-f700-b1d5e7bceaf5",
+  "Name": "紙",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "12f2ee71-6c5b-19c9-2574-96c9adebd353",
+      "Name": "紙",
+      "Start": 7761600000,
+      "Duration": 1764000000,
+      "ZIndex": 0,
+      "Animations": {},
+      "Expressions": {},
+      "Width": 1920,
+      "Height": 1080,
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "e9075986-6ac4-6b83-f17e-7ed247536776",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "#fff4f0e6",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "c4228632-3472-1ef8-f9b7-154d5560825a",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "8bcf5c39-eabd-153c-90ab-8477edc10eae",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "d7e65cd9-0a81-f809-7496-494ab95cbbfc",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "Amount": 5,
+            "Size": 1.4,
+            "Softness": 30,
+            "Color": 0,
+            "Seed": 0,
+            "Animate": true,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilmGrain"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:RectShape"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

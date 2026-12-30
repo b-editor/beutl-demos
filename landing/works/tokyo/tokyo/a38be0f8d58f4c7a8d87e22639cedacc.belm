@@ -1,0 +1,128 @@
+{
+  "Start": 2624832000,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 296352000,
+  "ZIndex": 9,
+  "AccentColor": "#ffd77071",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "a38be0f8-d58f-4c7a-8d87-e22639cedacc",
+  "Name": "地名「渋谷」",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "6193e782-6171-5f52-616a-41859f4bda5d",
+      "Name": "地名「渋谷」",
+      "Start": 2624832000,
+      "Duration": 296352000,
+      "ZIndex": 9,
+      "Animations": {},
+      "Expressions": {},
+      "Size": 150,
+      "FontFamily": "Zen Kaku Gothic New",
+      "FontStyle": 0,
+      "FontWeight": 900,
+      "Spacing": 10,
+      "TextAlignment": 0,
+      "WritingMode": 0,
+      "SplitByCharacters": false,
+      "Text": "渋谷",
+      "Pen": null,
+      "Fill": {
+        "IsEnabled": true,
+        "Id": "1aa7bbcf-b9f2-2c4f-6955-60b20ace292b",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Color": "White",
+        "Opacity": 100,
+        "Transform": null,
+        "TransformOrigin": "50%, 50%",
+        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush"
+      },
+      "Transform": {
+        "IsEnabled": true,
+        "Id": "7ddfcdeb-dfcb-e969-f31d-288772c0fd29",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "4746894c-9690-dd7a-2b25-b8f95b1c0c7d",
+            "Name": "",
+            "Animations": {},
+            "Expressions": {},
+            "X": -700,
+            "Y": 400,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TranslateTransform"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Transformation:TransformGroup"
+      },
+      "AlignmentX": 1,
+      "AlignmentY": 1,
+      "TransformOrigin": "50%, 50%",
+      "FilterEffect": {
+        "IsEnabled": true,
+        "Id": "de16efc0-bb1e-2305-eb04-76406ee820f2",
+        "Name": "",
+        "Animations": {},
+        "Expressions": {},
+        "Children": [
+          {
+            "IsEnabled": true,
+            "Id": "57c10731-6c7b-1425-de57-d9c71afa1e86",
+            "Name": "",
+            "Animations": {
+              "Bottom": {
+                "UseGlobalClock": false,
+                "Id": "04c7e27c-3d88-ff94-c9ed-047b9522969f",
+                "Name": "",
+                "KeyFrames": [
+                  {
+                    "Value": 230,
+                    "KeyTime": 0,
+                    "Id": "e72de430-a6a0-2796-aea0-6340d006555e",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  },
+                  {
+                    "Value": 0,
+                    "KeyTime": 197568000,
+                    "Id": "9b34b031-452c-7fe7-1c15-9528c4a99c0a",
+                    "Name": "",
+                    "Easing": "[Beutl.Engine]Beutl.Animation.Easings:ExponentialEaseOut",
+                    "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+                  }
+                ],
+                "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+              }
+            },
+            "Expressions": {},
+            "Left": 0,
+            "Top": 0,
+            "Right": 0,
+            "Bottom": 0,
+            "AutoCenter": false,
+            "AutoClip": false,
+            "$type": "[Beutl.Engine]Beutl.Graphics.Effects:Clipping"
+          }
+        ],
+        "$type": "[Beutl.Engine]Beutl.Graphics.Effects:FilterEffectGroup"
+      },
+      "BlendMode": 3,
+      "Opacity": 100,
+      "$type": "[Beutl.Engine]Beutl.Graphics.Shapes:TextBlock"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

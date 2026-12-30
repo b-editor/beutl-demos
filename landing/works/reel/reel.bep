@@ -1,0 +1,11 @@
+{
+  "Id": "154d3028-8a35-49cf-a2a5-b162c4667781",
+  "Name": "",
+  "items": [
+    "reel/reel.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

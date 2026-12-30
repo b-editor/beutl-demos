@@ -1,0 +1,11 @@
+{
+  "Id": "2b0c7d2e-93f4-4d0c-8a55-1f6b7a2f9c10",
+  "Name": "",
+  "items": [
+    "agent/agent.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}

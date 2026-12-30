@@ -1,0 +1,11 @@
+{
+  "Id": "34ef31c7-a833-449b-a0f1-141742b9f402",
+  "Name": "",
+  "items": [
+    "launch/launch.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.99.99",
+  "minAppVersion": "2.0.0-preview.25"
+}

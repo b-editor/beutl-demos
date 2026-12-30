@@ -1,0 +1,67 @@
+{
+  "Start": 0,
+  "FollowMarker": null,
+  "FollowBeat": null,
+  "FollowOffset": 0,
+  "Length": 1622880000,
+  "ZIndex": 3,
+  "AccentColor": "#ffd6c275",
+  "IsEnabled": true,
+  "MatteSourceKind": 1,
+  "MatteSourceZIndex": null,
+  "MatteMode": 0,
+  "IsVisibleInOutput": true,
+  "IsLocked": false,
+  "Id": "dfb16222-9050-1a5a-80df-a30a656d28ec",
+  "Name": "細い光",
+  "Objects": [
+    {
+      "IsEnabled": true,
+      "Id": "d12c33cf-53f3-8245-0d36-0dc141474bce",
+      "Name": "細い光",
+      "Start": 0,
+      "Duration": 1622880000,
+      "ZIndex": 3,
+      "Animations": {
+        "Intensity": {
+          "UseGlobalClock": false,
+          "Id": "17481134-ad2e-65f8-34c3-ad608a9c123a",
+          "Name": "",
+          "KeyFrames": [
+            {
+              "Value": 0,
+              "KeyTime": 0,
+              "Id": "97a1c06c-4faf-8562-f77b-4a6084ba9d27",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            },
+            {
+              "Value": 1.1,
+              "KeyTime": 564480000,
+              "Id": "3553409b-ca65-9c7b-77f4-85d8a306e3c1",
+              "Name": "",
+              "Easing": "[Beutl.Engine]Beutl.Animation.Easings:LinearEasing",
+              "$type": "[Beutl.Engine]Beutl.Animation:KeyFrame<[System.Private.CoreLib]System:Single>"
+            }
+          ],
+          "$type": "[Beutl.Engine]Beutl.Animation:KeyFrameAnimation<[System.Private.CoreLib]System:Single>"
+        }
+      },
+      "Expressions": {},
+      "Direction": "0.7,0.5,-0.5",
+      "ShadowDistance": 1600,
+      "ShadowMapSize": 700,
+      "Color": "#fffff4e6",
+      "Intensity": 1,
+      "CastsShadow": false,
+      "ShadowBias": 0.0006,
+      "ShadowNormalBias": 0.6,
+      "ShadowStrength": 1,
+      "ShadowSoftness": 2.2,
+      "$type": "[Beutl.Engine]Beutl.Graphics3D.Lighting:DirectionalLight3D"
+    }
+  ],
+  "$type": "[Beutl.ProjectSystem]:Element",
+  "minAppVersion": "2.0.0-preview.22"
+}

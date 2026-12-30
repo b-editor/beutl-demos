@@ -1,0 +1,11 @@
+{
+  "Id": "6a79935a-1d9a-4142-a5ee-d85df14f5b15",
+  "Name": "",
+  "items": [
+    "lyric/lyric.scene"
+  ],
+  "variables": {},
+  "$type": "[Beutl.Core]Beutl:Project",
+  "appVersion": "2.0.0-preview.24",
+  "minAppVersion": "2.0.0-preview.22"
+}
