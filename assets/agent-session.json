@@ -156,7 +156,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.05263158,
       "Fill": null,
       "Pen": {
        "Brush": {
@@ -292,7 +292,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.05263158,
       "Fill": null,
       "Pen": {
        "Brush": {
@@ -398,7 +398,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.05263158,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -532,7 +532,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.6,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#fff3efe6",
@@ -1321,7 +1321,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.48148148,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#fff3efe6",
@@ -1976,7 +1976,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.33333333,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#fff3efe6",
@@ -2165,7 +2165,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.17647059,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -2237,7 +2237,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -4,
+      "LetterSpacing": -1.17647059,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff2758f3",
@@ -3245,7 +3245,7 @@
     "Objects": [
      {
       "@Object": "Drop / Beutl",
-      "Spacing": -2,
+      "LetterSpacing": -0.588235294,
       "Transform": {
        "Children": [
         {
@@ -3296,7 +3296,7 @@
     "Objects": [
      {
       "@Object": "Drop / 2.0",
-      "Spacing": -2,
+      "LetterSpacing": -0.588235294,
       "Transform": {
        "Children": [
         {
@@ -3452,7 +3452,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": 0,
+      "LetterSpacing": 0,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -4093,7 +4093,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -2,
+      "LetterSpacing": -1,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -4192,7 +4192,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": -2,
+      "LetterSpacing": -1,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff2758f3",
@@ -4291,7 +4291,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": 0,
+      "LetterSpacing": 0,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -4390,7 +4390,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": 0,
+      "LetterSpacing": 0,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff181a1d",
@@ -4489,7 +4489,7 @@
       "FontFamily": "Inter 28pt",
       "FontWeight": 900,
       "FontStyle": 0,
-      "Spacing": 0,
+      "LetterSpacing": 0,
       "Fill": {
        "$type": "[Beutl.Engine]Beutl.Media:SolidColorBrush",
        "Color": "#ff2758f3",

@@ -9,7 +9,7 @@ diff --git a/tests/Beutl.HeadlessUITests/Beutl.HeadlessUITests.csproj b/tests/Be
 +    <EmbeddedResource Include="Assets/Demos/Inter_28pt-Black.ttf" LogicalName="DemoHeroFont.ttf" />
      <EmbeddedResource Include="Assets/Flatpak/beutl.flatpak" />
      <EmbeddedResource Include="..\Beutl.UnitTests\Assets\Font\BeutlTestVariable.ttf" LogicalName="ProjectFontFixture.ttf" />
-     <EmbeddedResource Include="..\Beutl.UnitTests\Assets\Font\Roboto-Regular.ttf" LogicalName="ProjectFontSecondFixture.ttf" />
+     <EmbeddedResource Include="..\Beutl.UnitTests\Assets\Font\BeutlTestAxes.ttf" LogicalName="FontWithAxes.ttf" />
 diff --git a/tests/Beutl.HeadlessUITests/TestApp.axaml.cs b/tests/Beutl.HeadlessUITests/TestApp.axaml.cs
 --- a/tests/Beutl.HeadlessUITests/TestApp.axaml.cs
 +++ b/tests/Beutl.HeadlessUITests/TestApp.axaml.cs
@@ -18,9 +18,9 @@ diff --git a/tests/Beutl.HeadlessUITests/TestApp.axaml.cs b/tests/Beutl.Headless
      public override void Initialize()
      {
 +        TestAppBuilder.ApplyDemoCulture();
+         Beutl.Controls.RepeaterAutomation.Install();
          Beutl.Testing.Headless.ControlHost.ConfigureWindow = window =>
          {
-             if (Beutl.Controls.ControlNotifications.GetNotifications(window) is null)
 @@ -59,6 +60,7 @@
 
      public override void RegisterServices()

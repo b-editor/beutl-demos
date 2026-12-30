@@ -1,15 +1,3 @@
-diff --git a/src/Beutl.Editor.Components/GraphEditorTab/Views/GraphEditorView.Navigation.cs b/src/Beutl.Editor.Components/GraphEditorTab/Views/GraphEditorView.Navigation.cs
---- a/src/Beutl.Editor.Components/GraphEditorTab/Views/GraphEditorView.Navigation.cs
-+++ b/src/Beutl.Editor.Components/GraphEditorTab/Views/GraphEditorView.Navigation.cs
-@@ -167,6 +167,8 @@
-                     / MediaTime.FromSeconds(duration).TimeToPixel(1), 0.001, 100);
-                 model.Options.Value = model.Options.Value with { Scale = scale };
-             }
-+            // Apply the dispatched height before layout can clamp the fitted scroll offset.
-+            graphPanel.Height = Math.Max(model.MinHeight.Value, scroll.Bounds.Height);
-             graphPanel.UpdateLayout();
-             double x = heightOnly ? scroll.Offset.X : keys.Min(x => x.Model.KeyTime.Value.TimeToPixel(model.Options.Value.Scale))
-                 + model.Margin.Value.Left - padding;
 diff --git a/src/Beutl.ProjectSystem/ProjectSystem/TimelineOptions.cs b/src/Beutl.ProjectSystem/ProjectSystem/TimelineOptions.cs
 --- a/src/Beutl.ProjectSystem/ProjectSystem/TimelineOptions.cs
 +++ b/src/Beutl.ProjectSystem/ProjectSystem/TimelineOptions.cs
